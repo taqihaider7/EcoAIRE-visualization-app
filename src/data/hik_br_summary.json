@@ -1,0 +1,871 @@
+{
+  "source": {
+    "network": "https://v2020.hi-knowledge.org/invasion-biology/json/Biology_v1.json",
+    "workbook": "https://v2020.hi-knowledge.org/invasion-biology/excel/Hi-K_Biotic_resistance.xlsx",
+    "sheet": "Relevant papers",
+    "columns": {
+      "authors": "Author(s)",
+      "year": "Year",
+      "title": "Title",
+      "journal": "Journal",
+      "verdict": "Focal concept :: Supported/Undecided/Questioned",
+      "biodiversity_measure": "Measure of native biodiversity :: Number of native species/Other",
+      "susceptibility_measure": "Measure of resistance/ :: susceptibility",
+      "species": "Species name(s)",
+      "habitat": "Habitat :: Terrestrial/Freshwater/Marine",
+      "evidence_type": "Evidence :: QuantitativeS/QuantitativeNS/Qualitative",
+      "design": "Experimental/Observational or correlational",
+      "setting": "Lab/Enclosure/Field"
+    }
+  },
+  "network": {
+    "nodes": [
+      {
+        "id": "BR",
+        "name": "Biotic resistance hypothesis",
+        "n1": 47,
+        "n2": 27,
+        "n3": 81,
+        "x": -360,
+        "y": 600,
+        "excel_filename": "Hi-K_Biotic_resistance.xlsx"
+      },
+      {
+        "id": "DN",
+        "name": "Darwin’s naturalization hypothesis",
+        "n1": 13,
+        "n2": 7,
+        "n3": 20,
+        "x": 600,
+        "y": 400,
+        "excel_filename": "Hi-K_Darwins_naturalisation.xlsx"
+      },
+      {
+        "id": "DS",
+        "name": "Disturbance hypothesis",
+        "n1": 74,
+        "n2": 26,
+        "n3": 26,
+        "x": 650,
+        "y": 290,
+        "excel_filename": "Hi-K_Disturbance.xlsx"
+      },
+      {
+        "id": "ER",
+        "name": "Enemy release hypothesis",
+        "n1": 66,
+        "n2": 54,
+        "n3": 43,
+        "x": -100,
+        "y": 150,
+        "excel_filename": "Hi-K_Enemy_release.xlsx"
+      },
+      {
+        "id": "EICA",
+        "name": "Evolution of increased competitive ability hypothesis",
+        "n1": 28,
+        "n2": 0,
+        "n3": 40,
+        "x": 100,
+        "y": 150,
+        "excel_filename": "Hi-K_Evolution.xlsx"
+      },
+      {
+        "id": "IM",
+        "name": "Invasional meltdown hypothesis",
+        "n1": 133,
+        "n2": 25,
+        "n3": 50,
+        "x": 700,
+        "y": 350,
+        "excel_filename": "Hi-K_Invasional_meltdown.xlsx"
+      },
+      {
+        "id": "ISH",
+        "name": "Island susceptibility hypothesis",
+        "n1": 5,
+        "n2": 4,
+        "n3": 8,
+        "x": 450,
+        "y": 700,
+        "excel_filename": "Hi-K_Island_susceptibility.xlsx"
+      },
+      {
+        "id": "LS",
+        "name": "Limiting similarity hypothesis",
+        "n1": 19,
+        "n2": 4,
+        "n3": 10,
+        "x": 800,
+        "y": 750,
+        "excel_filename": "Hi-K_Limiting_similarity.xlsx"
+      },
+      {
+        "id": "PH",
+        "name": "Phenotypic plasticity hypothesis",
+        "n1": 70,
+        "n2": 27,
+        "n3": 18,
+        "x": 650,
+        "y": 120,
+        "excel_filename": "Hi-K_Phenotypic_plasticity.xlsx"
+      },
+      {
+        "id": "PP",
+        "name": "Propagule pressure hypothesis",
+        "n1": 74,
+        "n2": 7,
+        "n3": 11,
+        "x": 500,
+        "y": 150,
+        "excel_filename": "Hi-K_Propagule_pressure.xlsx"
+      },
+      {
+        "id": "SDH",
+        "name": "Shifting defense hypothesis",
+        "n1": 38,
+        "n2": 0,
+        "n3": 30,
+        "x": 0,
+        "y": 750,
+        "excel_filename": "Hi-K_Shifting_defense.xlsx"
+      },
+      {
+        "id": "TEN",
+        "name": "Tens rule",
+        "n1": 46,
+        "n2": 0,
+        "n3": 56,
+        "x": 490,
+        "y": 150,
+        "excel_filename": "Hi-K_Tens_rule.xlsx"
+      }
+    ],
+    "links": [
+      {
+        "source": "BR",
+        "target": "EICA",
+        "value": 3
+      },
+      {
+        "source": "BR",
+        "target": "SDH",
+        "value": 3
+      },
+      {
+        "source": "BR",
+        "target": "PH",
+        "value": 3
+      },
+      {
+        "source": "BR",
+        "target": "ISH",
+        "value": 3
+      },
+      {
+        "source": "BR",
+        "target": "DN",
+        "value": 1
+      },
+      {
+        "source": "BR",
+        "target": "ER",
+        "value": 3
+      },
+      {
+        "source": "DN",
+        "target": "LS",
+        "value": 3
+      },
+      {
+        "source": "DN",
+        "target": "SDH",
+        "value": 3
+      },
+      {
+        "source": "DN",
+        "target": "ISH",
+        "value": 3
+      },
+      {
+        "source": "DN",
+        "target": "EICA",
+        "value": 1
+      },
+      {
+        "source": "DN",
+        "target": "PH",
+        "value": 3
+      },
+      {
+        "source": "DN",
+        "target": "IM",
+        "value": 1
+      },
+      {
+        "source": "ER",
+        "target": "PH",
+        "value": 1
+      },
+      {
+        "source": "ER",
+        "target": "EICA",
+        "value": 3
+      },
+      {
+        "source": "EICA",
+        "target": "SDH",
+        "value": 1
+      },
+      {
+        "source": "EICA",
+        "target": "PH",
+        "value": 3
+      },
+      {
+        "source": "EICA",
+        "target": "ISH",
+        "value": 3
+      },
+      {
+        "source": "ISH",
+        "target": "SDH",
+        "value": 1
+      },
+      {
+        "source": "ISH",
+        "target": "PH",
+        "value": 1
+      },
+      {
+        "source": "ISH",
+        "target": "IM",
+        "value": 1
+      },
+      {
+        "source": "PP",
+        "target": "TEN",
+        "value": 3
+      },
+      {
+        "source": "PP",
+        "target": "DS",
+        "value": 1
+      },
+      {
+        "source": "SDH",
+        "target": "LS",
+        "value": 1
+      },
+      {
+        "source": "SDH",
+        "target": "PH",
+        "value": 3
+      },
+      {
+        "source": "TEN",
+        "target": "DS",
+        "value": 1
+      },
+      {
+        "source": "IM",
+        "target": "DS",
+        "value": 3
+      },
+      {
+        "source": "IM",
+        "target": "PH",
+        "value": 1
+      }
+    ],
+    "note": "n1/n2/n3 = number of supporting / undecided / questioning studies as displayed in the Hi Knowledge network."
+  },
+  "all": {
+    "n": 170,
+    "verdict": {
+      "Questioned": 92,
+      "Supported": 55,
+      "Undecided": 23
+    },
+    "design": {
+      "Observational or correlational": 94,
+      "Experimental": 73,
+      "Experimental and observational/correlational": 3
+    },
+    "design_x_verdict": [
+      {
+        "design": "Observational or correlational",
+        "verdict": "Questioned",
+        "n": 65
+      },
+      {
+        "design": "Experimental",
+        "verdict": "Supported",
+        "n": 37
+      },
+      {
+        "design": "Experimental",
+        "verdict": "Questioned",
+        "n": 27
+      },
+      {
+        "design": "Observational or correlational",
+        "verdict": "Supported",
+        "n": 15
+      },
+      {
+        "design": "Observational or correlational",
+        "verdict": "Undecided",
+        "n": 14
+      },
+      {
+        "design": "Experimental",
+        "verdict": "Undecided",
+        "n": 9
+      },
+      {
+        "design": "Experimental and observational/correlational",
+        "verdict": "Supported",
+        "n": 3
+      }
+    ],
+    "biodiversity_measure": {
+      "Number of native species": 138,
+      "Number of native functional groups": 15,
+      "Proxy": 13,
+      "Shannon index": 2,
+      "Native species evenness": 2
+    },
+    "susceptibility_measure": {
+      "Number of exotic species": 65,
+      "Abundance of exotic species": 26,
+      "Establishment success": 23,
+      "Biomass of exotic species": 18,
+      "Cover of exotic species": 16,
+      "Survival of exotic individuals": 8,
+      "Recruitment of exotic individuals": 5,
+      "Spread of exotic species": 3,
+      "Proxy": 2,
+      "Growth of exotic individuals": 2,
+      "Growth of exotic species": 1,
+      "Diversity of exotic species, Shannon index": 1
+    },
+    "habitat": {
+      "Terrestrial": 138,
+      "Freshwater": 15,
+      "Marine": 12,
+      "Terrestrial and freshwater": 3,
+      "Freshwater and marine": 1,
+      "Terrestrial and freshwater and marine": 1
+    },
+    "setting": {
+      "Field": 152,
+      "Enclosure": 9,
+      "Lab": 6,
+      "Lab/Field": 2,
+      "Lab and field": 1
+    }
+  },
+  "freshwater": {
+    "n": 20,
+    "verdict": {
+      "Supported": 8,
+      "Questioned": 8,
+      "Undecided": 4
+    },
+    "design": {
+      "Observational or correlational": 12,
+      "Experimental": 8
+    },
+    "design_x_verdict": [
+      {
+        "design": "Observational or correlational",
+        "verdict": "Questioned",
+        "n": 7
+      },
+      {
+        "design": "Experimental",
+        "verdict": "Supported",
+        "n": 5
+      },
+      {
+        "design": "Observational or correlational",
+        "verdict": "Supported",
+        "n": 3
+      },
+      {
+        "design": "Observational or correlational",
+        "verdict": "Undecided",
+        "n": 2
+      },
+      {
+        "design": "Experimental",
+        "verdict": "Undecided",
+        "n": 2
+      },
+      {
+        "design": "Experimental",
+        "verdict": "Questioned",
+        "n": 1
+      }
+    ],
+    "biodiversity_measure": {
+      "Number of native species": 19,
+      "Shannon index": 1
+    },
+    "susceptibility_measure": {
+      "Establishment success": 9,
+      "Number of exotic species": 6,
+      "Abundance of exotic species": 3,
+      "Biomass of exotic species": 2
+    },
+    "habitat": {
+      "Freshwater": 15,
+      "Terrestrial and freshwater": 3,
+      "Freshwater and marine": 1,
+      "Terrestrial and freshwater and marine": 1
+    },
+    "setting": {
+      "Field": 13,
+      "Enclosure": 3,
+      "Lab": 3,
+      "Lab/Field": 1
+    }
+  },
+  "freshwaterStudies": [
+    {
+      "excelRow": 7,
+      "authors": "Alofs, K; Jackson, D",
+      "year": "2015",
+      "title": "The abiotic and biotic factors limiting establishment of predatory fishes at their expanding northern range boundaries in Ontario, Canada",
+      "journal": "Global Change Biology, 21 (6): 2227-2237",
+      "verdict": "Supported",
+      "biodiversityMeasure": "Number of native species",
+      "susceptibilityMeasure": "Establishment success",
+      "taxa": [
+        "Fishes",
+        "Any vertebrates",
+        "Any animals"
+      ],
+      "continents": [
+        "North America"
+      ],
+      "habitat": "Freshwater",
+      "design": "Observational or correlational",
+      "setting": "Field"
+    },
+    {
+      "excelRow": 14,
+      "authors": "Beisner, BE; Hovius, J; Hayward, A; Kolasa, J; Romanuk, TN",
+      "year": "2006",
+      "title": "Environmental productivity and biodiversity effects on invertebrate community invasibility",
+      "journal": "BIOLOGICAL INVASIONS, 8 (4): 655-664",
+      "verdict": "Supported",
+      "biodiversityMeasure": "Number of native species",
+      "susceptibilityMeasure": "Establishment success",
+      "taxa": [
+        "Crustaceans",
+        "Any invertebrates",
+        "Any animals"
+      ],
+      "continents": [
+        "North America"
+      ],
+      "habitat": "Freshwater",
+      "design": "Experimental",
+      "setting": "Enclosure"
+    },
+    {
+      "excelRow": 15,
+      "authors": "Beisner, BE; Hovius, J; Hayward, A; Kolasa, J; Romanuk, TN",
+      "year": "2006",
+      "title": "Environmental productivity and biodiversity effects on invertebrate community invasibility",
+      "journal": "BIOLOGICAL INVASIONS, 8 (4): 655-664",
+      "verdict": "Supported",
+      "biodiversityMeasure": "Number of native species",
+      "susceptibilityMeasure": "Abundance of exotic species",
+      "taxa": [
+        "Crustaceans",
+        "Any invertebrates",
+        "Any animals"
+      ],
+      "continents": [
+        "North America"
+      ],
+      "habitat": "Freshwater",
+      "design": "Experimental",
+      "setting": "Enclosure"
+    },
+    {
+      "excelRow": 24,
+      "authors": "Bruno, JF; Kennedy, CW; Rand, TA; Grant, MB",
+      "year": "2004",
+      "title": "Landscape-scale patterns of biological invasions in shoreline plant communities",
+      "journal": "OIKOS, 107 (3): 531-540",
+      "verdict": "Questioned",
+      "biodiversityMeasure": "Number of native species",
+      "susceptibilityMeasure": "Number of exotic species",
+      "taxa": [
+        "Plants"
+      ],
+      "continents": [
+        "North America"
+      ],
+      "habitat": "Freshwater and marine",
+      "design": "Observational or correlational",
+      "setting": "Field"
+    },
+    {
+      "excelRow": 28,
+      "authors": "Capers, RS (Capers, Robert S.); Selsky, R (Selsky, Roslyn); Bugbee, GJ (Bugbee, Gregory J.); White, JC (White, Jason C.)",
+      "year": "2007",
+      "title": "Aquatic plant community invasibility and scale-dependent patterns in native and invasive species richness",
+      "journal": "ECOLOGY, 88 (12): 3135-3143",
+      "verdict": "Questioned",
+      "biodiversityMeasure": "Number of native species",
+      "susceptibilityMeasure": "Number of exotic species",
+      "taxa": [
+        "Plants"
+      ],
+      "continents": [
+        "North America"
+      ],
+      "habitat": "Freshwater",
+      "design": "Observational or correlational",
+      "setting": "Field"
+    },
+    {
+      "excelRow": 56,
+      "authors": "Dzialowski, AR (Dzialowski, Andrew R.); Lennon, JT (Lennon, Jay T.); Smith, VH (Smith, Val H.)",
+      "year": "2007",
+      "title": "Food web structure provides biotic resistance against plankton invasion attempts",
+      "journal": "BIOLOGICAL INVASIONS, 9 (3): 257-267",
+      "verdict": "Supported",
+      "biodiversityMeasure": "Number of native species",
+      "susceptibilityMeasure": "Establishment success",
+      "taxa": [
+        "Crustaceans",
+        "Any invertebrates",
+        "Any animals"
+      ],
+      "continents": [
+        "North America"
+      ],
+      "habitat": "Freshwater",
+      "design": "Experimental",
+      "setting": "Lab"
+    },
+    {
+      "excelRow": 63,
+      "authors": "Fernandez, L; Teixeira, M; Thomaz, S",
+      "year": "2013",
+      "title": "Diversity and biomass of native macrophytes are negatively related to dominance of an invasive Poaceae in Brazilian sub-tropical streams",
+      "journal": "Acta Limnologica Brasiliensia, 25 (2): 202-209",
+      "verdict": "Undecided",
+      "biodiversityMeasure": "Shannon index",
+      "susceptibilityMeasure": "Biomass of exotic species",
+      "taxa": [
+        "Plants"
+      ],
+      "continents": [
+        "South America"
+      ],
+      "habitat": "Freshwater",
+      "design": "Observational or correlational",
+      "setting": "Field"
+    },
+    {
+      "excelRow": 71,
+      "authors": "Gu, D; Luo, D; Xu, M; Ma, G; Mu, X; Luo, J; Hu, Y",
+      "year": "2014",
+      "title": "Species diversity defends against the invasion of Nile tilapia (Oreochromis niloticus)",
+      "journal": "Knowledge and Management of Aquatic Ecosystems, 414",
+      "verdict": "Supported",
+      "biodiversityMeasure": "Number of native species",
+      "susceptibilityMeasure": "Biomass of exotic species",
+      "taxa": [
+        "Fishes",
+        "Any vertebrates",
+        "Any animals"
+      ],
+      "continents": [
+        "Asia"
+      ],
+      "habitat": "Freshwater",
+      "design": "Experimental",
+      "setting": "Lab/Field"
+    },
+    {
+      "excelRow": 73,
+      "authors": "Habit, J; Gonzalez, J; Ruzzante, D; Walde, S",
+      "year": "2012",
+      "title": "Native and introduced fish species richness in Chilean Patagonian lakes: inferences on invasion mechanisms using salmonid-free lakes",
+      "journal": "Diversity and Distributions, 18 (12): 1153-1165",
+      "verdict": "Questioned",
+      "biodiversityMeasure": "Number of native species",
+      "susceptibilityMeasure": "Number of exotic species",
+      "taxa": [
+        "Fishes",
+        "Any vertebrates",
+        "Any animals"
+      ],
+      "continents": [
+        "South America"
+      ],
+      "habitat": "Freshwater",
+      "design": "Observational or correlational",
+      "setting": "Field"
+    },
+    {
+      "excelRow": 86,
+      "authors": "Jeschke, J.M.; Strayer, D.L.",
+      "year": "2006",
+      "title": "Determinants of vertebrate invasion success in Europe and North America",
+      "journal": "Global Change Biol. 12, 1608-1619",
+      "verdict": "Undecided",
+      "biodiversityMeasure": "Number of native species",
+      "susceptibilityMeasure": "Establishment success",
+      "taxa": [
+        "Fishes",
+        "Birds",
+        "Mammals",
+        "Any vertebrates",
+        "Any animals"
+      ],
+      "continents": [
+        "North America",
+        "Europe"
+      ],
+      "habitat": "Terrestrial and freshwater",
+      "design": "Observational or correlational",
+      "setting": "Field"
+    },
+    {
+      "excelRow": 87,
+      "authors": "Jeschke, JM; Strayer, DL",
+      "year": "2005",
+      "title": "Invasion success of vertebrates in Europe and North America",
+      "journal": "PROCEEDINGS OF THE NATIONAL ACADEMY OF SCIENCES OF THE UNITED STATES OF AMERICA, 102 (20): 7198-7202",
+      "verdict": "Questioned",
+      "biodiversityMeasure": "Number of native species",
+      "susceptibilityMeasure": "Establishment success",
+      "taxa": [
+        "Fishes",
+        "Birds",
+        "Mammals",
+        "Any vertebrates",
+        "Any animals"
+      ],
+      "continents": [
+        "North America",
+        "Europe"
+      ],
+      "habitat": "Terrestrial and freshwater",
+      "design": "Observational or correlational",
+      "setting": "Field"
+    },
+    {
+      "excelRow": 94,
+      "authors": "Lennon, JT; Smith, VH; Dzialowski, AR",
+      "year": "2003",
+      "title": "Invasibility of plankton food webs along a trophic state gradient",
+      "journal": "OIKOS, 103 (1): 191-203",
+      "verdict": "Questioned",
+      "biodiversityMeasure": "Number of native species",
+      "susceptibilityMeasure": "Establishment success",
+      "taxa": [
+        "Crustaceans",
+        "Any invertebrates",
+        "Any animals"
+      ],
+      "continents": [
+        "North America"
+      ],
+      "habitat": "Freshwater",
+      "design": "Experimental",
+      "setting": "Lab"
+    },
+    {
+      "excelRow": 95,
+      "authors": "Leprieur, F (Leprieur, Fabien); Beauchard, O (Beauchard, Olivier); Blanchet, S (Blanchet, Simon); Oberdorff, T (Oberdorff, Thierry); Brosse, S (Brosse, Sebastien)",
+      "year": "2008",
+      "title": "Fish invasions in the world's river systems: When natural processes are blurred by human activities",
+      "journal": "PLOS BIOLOGY, 6 (2): 404-410",
+      "verdict": "Questioned",
+      "biodiversityMeasure": "Number of native species",
+      "susceptibilityMeasure": "Number of exotic species",
+      "taxa": [
+        "Fishes",
+        "Any vertebrates",
+        "Any animals"
+      ],
+      "continents": [
+        "North America",
+        "South America",
+        "Europe",
+        "Asia",
+        "Australia/Oceania",
+        "Africa"
+      ],
+      "habitat": "Freshwater",
+      "design": "Observational or correlational",
+      "setting": "Field"
+    },
+    {
+      "excelRow": 99,
+      "authors": "Li, YM; Wu, ZJ; Duncan, RP",
+      "year": "2006",
+      "title": "Why islands are easier to invade: human influences on bullfrog invasion in the Zhoushan archipelago and neighboring mainland China",
+      "journal": "OECOLOGIA, 148 (1): 129-136",
+      "verdict": "Questioned",
+      "biodiversityMeasure": "Number of native species",
+      "susceptibilityMeasure": "Establishment success",
+      "taxa": [
+        "Amphibians",
+        "Any vertebrates",
+        "Any animals"
+      ],
+      "continents": [
+        "Asia"
+      ],
+      "habitat": "Terrestrial and freshwater",
+      "design": "Observational or correlational",
+      "setting": "Field"
+    },
+    {
+      "excelRow": 115,
+      "authors": "McKinney, M.L.",
+      "year": "2001",
+      "title": "Effects of human population, area, and time on non-native plant and fish diversity in the United States",
+      "journal": "Biol. Conserv. 100, 243-252",
+      "verdict": "Supported",
+      "biodiversityMeasure": "Number of native species",
+      "susceptibilityMeasure": "Number of exotic species",
+      "taxa": [
+        "Fishes",
+        "Any vertebrates",
+        "Any animals"
+      ],
+      "continents": [
+        "North America"
+      ],
+      "habitat": "Freshwater",
+      "design": "Observational or correlational",
+      "setting": "Field"
+    },
+    {
+      "excelRow": 144,
+      "authors": "Sperfeld, E; Schmidtke, A; Gaedke, U; Weithoff, G",
+      "year": "2010",
+      "title": "Productivity, herbivory, and species traits rather than diversity influence invasibility of experimental phytoplankton communities",
+      "journal": "Oecologia, 163 (4): 997-1010",
+      "verdict": "Undecided",
+      "biodiversityMeasure": "Number of native species",
+      "susceptibilityMeasure": "Establishment success",
+      "taxa": [
+        "Algae"
+      ],
+      "continents": [
+        "Europe"
+      ],
+      "habitat": "Freshwater",
+      "design": "Experimental",
+      "setting": "Lab"
+    },
+    {
+      "excelRow": 158,
+      "authors": "Taylor, C; Duggan, I",
+      "year": "2012",
+      "title": "Can biotic resistance be utilized to reduce establishment rates of non-indigenous species in constructed waters?",
+      "journal": "Biological Invasions, 14 (2): 307-322",
+      "verdict": "Supported",
+      "biodiversityMeasure": "Number of native species",
+      "susceptibilityMeasure": "Establishment success",
+      "taxa": [
+        "Other invertebrates",
+        "Any invertebrates"
+      ],
+      "continents": [],
+      "habitat": "Freshwater",
+      "design": "Experimental",
+      "setting": "Enclosure"
+    },
+    {
+      "excelRow": 160,
+      "authors": "Thomaz, SM (Thomaz, Sidinei Magela); Carvalho, P (Carvalho, Priscilla); Mormul, RP (Mormul, Roger Paulo); Ferreira, FA (Ferreira, Fernando Alves); Silveira, MJ (Silveira, Marcio Jose); Michelan, TS (Michelan, Thaisa Sala)",
+      "year": "2009",
+      "title": "Temporal trends and effects of diversity on occurrence of exotic macrophytes in a large reservoir",
+      "journal": "ACTA OECOLOGICA-INTERNATIONAL JOURNAL OF ECOLOGY, 35 (5): 614-620",
+      "verdict": "Undecided",
+      "biodiversityMeasure": "Number of native species",
+      "susceptibilityMeasure": "Abundance of exotic species",
+      "taxa": [
+        "Plants"
+      ],
+      "continents": [
+        "South America"
+      ],
+      "habitat": "Freshwater",
+      "design": "Experimental",
+      "setting": "Field"
+    },
+    {
+      "excelRow": 166,
+      "authors": "Westphal, MI (Westphal, Michael I.); Browne, M (Browne, Michael); MacKinnon, K (MacKinnon, Kathy); Noble, I (Noble, Ian)",
+      "year": "2008",
+      "title": "The link between international trade and the global distribution of invasive alien species",
+      "journal": "BIOLOGICAL INVASIONS, 10 (4): 391-398",
+      "verdict": "Questioned",
+      "biodiversityMeasure": "Number of native species",
+      "susceptibilityMeasure": "Number of exotic species",
+      "taxa": [
+        "Plants",
+        "Insects",
+        "Molluscs",
+        "Any invertebrates",
+        "Fishes",
+        "Amphibians",
+        "Reptiles",
+        "Birds",
+        "Mammals",
+        "Any vertebrates",
+        "Any animals"
+      ],
+      "continents": [
+        "North America",
+        "South America",
+        "Europe",
+        "Asia",
+        "Australia/Oceania",
+        "Africa",
+        "Antarctica"
+      ],
+      "habitat": "Terrestrial and freshwater and marine",
+      "design": "Observational or correlational",
+      "setting": "Field"
+    },
+    {
+      "excelRow": 170,
+      "authors": "Yamanishi, Y; Yoshida, K; Fujimori, N; Yusa, Y",
+      "year": "2012",
+      "title": "Predator-driven biotic resistance and propagule pressure regulate the invasive apple snail Pomacea canaliculata in Japan",
+      "journal": "Biological Invasions, 14 (7): 1343-1352",
+      "verdict": "Supported",
+      "biodiversityMeasure": "Number of native species",
+      "susceptibilityMeasure": "Abundance of exotic species",
+      "taxa": [
+        "Molluscs",
+        "Any invertebrates",
+        "Fishes",
+        "Any vertebrates",
+        "Any animals"
+      ],
+      "continents": [
+        "Asia"
+      ],
+      "habitat": "Freshwater",
+      "design": "Observational or correlational",
+      "setting": "Field"
+    }
+  ]
+}

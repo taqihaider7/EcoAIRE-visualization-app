@@ -1,0 +1,467 @@
+{
+  "hypothesis": {
+    "id": "BR",
+    "name": "Biotic resistance hypothesis",
+    "definition": "An ecosystem with high biodiversity is more resistant against non-native species than an ecosystem with lower biodiversity.",
+    "origin": "Elton (1958) The Ecology of Invasions by Animals and Plants; formalised in the Hi Knowledge hypothesis network (Jeschke & Heger 2018, Invasion Biology: Hypotheses and Evidence, CABI).",
+    "hiKnowledgeUrl": "https://hi-knowledge.org/invasion-biology/"
+  },
+  "studies": [
+    {
+      "id": "leprieur2008",
+      "shortName": "Leprieur et al. 2008",
+      "authors": "Leprieur F, Beauchard O, Blanchet S, Oberdorff T, Brosse S",
+      "year": 2008,
+      "title": "Fish invasions in the world's river systems: when natural processes are blurred by human activities",
+      "journal": "PLoS Biology 6(2): e28",
+      "doi": "10.1371/journal.pbio.0060028",
+      "doiUrl": "https://doi.org/10.1371/journal.pbio.0060028",
+      "pmcid": "PMC2225436",
+      "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2225436/",
+      "license": "CC BY (open access)",
+      "taxon": "Freshwater fishes",
+      "system": "1,055 river basins worldwide",
+      "scale": "Global, river-basin grain",
+      "color": "#be123c",
+      "verdict": "Questioned",
+      "verdictLabel": "Questioned — no negative native/non-native richness relationship",
+      "meaningFamily": "A",
+      "meaningLabel": "Diversity (richness) confers resistance",
+      "oneLiner": "Across the world's river basins, native fish richness does not predict fewer established non-native fishes once human activity is controlled for.",
+      "hiKnowledge": {
+        "inWorkbook": true,
+        "excelRow": 95,
+        "workbookVerdict": "Questioned",
+        "note": "Coded in Hi-K_Biotic_resistance.xlsx, sheet 'Relevant papers', row 95: measure of native biodiversity = number of native species; measure of resistance = number of exotic species; observational, field, freshwater."
+      },
+      "hoce": {
+        "H": {
+          "headline": "Species-rich communities impede establishment, so native and non-native richness should be negatively related.",
+          "details": [
+            { "label": "Claim tested", "value": "Biotic resistance as one of three competing, not mutually exclusive hypotheses (with ‘human activity’ and ‘biotic acceptance’)." },
+            { "label": "Mechanism assumed", "value": "Competition: species-rich communities are ‘highly competitive’." },
+            { "label": "Predicted signature", "value": "Negative correlation between native and non-native species richness across basins." },
+            { "label": "Invasion stage", "value": "Establishment and spread (not initial dispersal)." }
+          ],
+          "sourceIds": ["lep-h1", "lep-h2"]
+        },
+        "O": {
+          "headline": "Native species richness per basin vs. residual number of established non-native species (Poisson GLM residuals, Spearman rs; hierarchical partitioning).",
+          "details": [
+            { "label": "Predictor (biodiversity)", "value": "Number of native fish species per river basin." },
+            { "label": "Response (resistance)", "value": "Number of established (self-reproducing) non-native fish species per basin." },
+            { "label": "Covariates controlled", "value": "Altitudinal range, basin area, net primary productivity, GDP, % urban area, population density." },
+            { "label": "Analysis", "value": "Spearman rank correlation with residuals of a Poisson GLM; hierarchical partitioning of 128 sub-models; 1,000 bootstrap subsets of 100 basins." },
+            { "label": "Sample", "value": "597 basins with all seven variables (1,055 basins mapped; >40,000 occurrences of 9,968 species)." },
+            { "label": "Design", "value": "Observational / correlational macroecology." }
+          ],
+          "sourceIds": ["lep-o1", "lep-o2", "lep-o3"]
+        },
+        "C": {
+          "headline": "Global extent; basins as ‘biogeographical islands’; human propagule pressure and disturbance vary widely between basins.",
+          "details": [
+            { "label": "Ecosystem", "value": "Rivers and their drainage basins on all continents (excluding estuarine-only species)." },
+            { "label": "Spatial grain / extent", "value": "Whole river basin / >80 % of Earth's land surface." },
+            { "label": "Key contextual factor", "value": "Human activity (GDP, urbanisation, population) as surrogate for propagule pressure and habitat disturbance." },
+            { "label": "Why freshwater fish", "value": "Widely introduced; basins separated by land/ocean barriers, letting natural and human drivers be separated." },
+            { "label": "Time", "value": "Contemporary snapshot of established species (no temporal manipulation)." }
+          ],
+          "sourceIds": ["lep-c1", "lep-c2"]
+        },
+        "E": {
+          "headline": "Contradicts / does not support: rs = −0.034, p = 0.400; native richness explains 5.2 % of independent effect vs. ~70 % for human variables.",
+          "details": [
+            { "label": "Biotic-resistance test", "value": "Native richness vs. non-native residuals: rs = −0.034, p = 0.400 (n = 597) — Table 1." },
+            { "label": "Competing explanation", "value": "GDP rs = 0.550, % urban area rs = 0.556, population density rs = 0.306 (all p < 0.0001)." },
+            { "label": "Independent effects", "value": "GDP 43.06 %, urban 13.94 %, population 13.36 % vs. native richness 5.16 % — Table 2." },
+            { "label": "Authors' conclusion", "value": "Regional species-rich communities are not necessarily a barrier; consistent with absence of biotic resistance at broad scales." },
+            { "label": "Verdict", "value": "Questioned (same as Hi Knowledge coding)." }
+          ],
+          "sourceIds": ["lep-e1", "lep-e2", "lep-e3"]
+        }
+      },
+      "sources": [
+        {
+          "id": "lep-h1", "kind": "text", "label": "Introduction ¶2", "section": "Introduction",
+          "quote": "In contrast, the “biotic resistance” hypothesis predicts that species-poor communities will host more non-native species than species-rich communities, the latter being highly competitive and hence readily impede the establishment of non-native species [11,17]. Therefore, a negative relationship is expected between native and non-native species richness.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2225436/"
+        },
+        {
+          "id": "lep-h2", "kind": "text", "label": "Introduction ¶2", "section": "Introduction",
+          "quote": "The “human activity” hypothesis refers to the three stages of the invasion process (initial dispersal, establishment, and spread), whereas the “biotic resistance” and “biotic acceptance” hypotheses address only the establishment and spread stages [12].",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2225436/"
+        },
+        {
+          "id": "lep-o1", "kind": "text", "label": "Methods: Databases", "section": "Materials and Methods — Databases",
+          "quote": "The environmental and human databases contain seven variables selected to test (i) the “human activity” hypothesis: human population density (number of people km−2), percentage of urban area and purchase power parity GDP (in US$); (ii) the “biotic acceptance” hypothesis: number of native fish species, basin area (km2), altitudinal range (m), net primary productivity (NPP in kg-carbon m−2 year−1), and (iii) the “biotic resistance hypothesis”: number of native fish species.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2225436/"
+        },
+        {
+          "id": "lep-o2", "kind": "text", "label": "Methods: Modelling", "section": "Materials and Methods — Modelling method",
+          "quote": "Lastly, to test the “biotic resistance” hypothesis, we analysed the form and the significance of the relationship between the number of native species and the residuals from a GLM explaining the number of non-native species by using independent variables related to the “biotic acceptance” and “human activity” hypotheses (i.e., altitudinal range, basin area, net primary productivity, GDP, percentage of urban area, and population density).",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2225436/"
+        },
+        {
+          "id": "lep-o3", "kind": "text", "label": "Methods: Databases", "section": "Materials and Methods — Databases",
+          "quote": "We considered as non-native a species (i) that did not historically occur in a given basin and (ii) that was successfully established, i.e., self-reproducing populations. Estuarine species with no freshwater life stage were not considered in our analyses.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2225436/"
+        },
+        {
+          "id": "lep-c1", "kind": "text", "label": "Introduction ¶3", "section": "Introduction",
+          "quote": "Second, as rivers are separated from one another by barriers insurmountable for freshwater fish (land or ocean), they form kind of “biogeographical islands”, whose space is delimited [15]. This implies that the natural and human factors shaping global patterns of non-native species richness can be easily separated.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2225436/"
+        },
+        {
+          "id": "lep-c2", "kind": "figure", "label": "Fig. 1", "section": "Results — Figure 1",
+          "quote": "Worldwide Distribution of Non-Native Freshwater Fish. (A) The percentage of non-native species per basin … The maps were drawn using species occurrence data for 9,968 species in 1,055 river basins covering more than 80% of continental areas worldwide.",
+          "url": "https://doi.org/10.1371/journal.pbio.0060028.g001"
+        },
+        {
+          "id": "lep-e1", "kind": "table", "label": "Table 1", "section": "Results — Table 1",
+          "quote": "Spearman Rank Correlation (rs) between the Number of Non-Native Fish Species (Residuals) and Each Explanatory Variable … (n = 597). Biotic resistance hypothesis — Number of native species: rs –0.034, p 0.400.",
+          "url": "https://doi.org/10.1371/journal.pbio.0060028.t001"
+        },
+        {
+          "id": "lep-e2", "kind": "table", "label": "Table 2", "section": "Results — Table 2",
+          "quote": "Independent Effect of Each Environmental and Human Activity–Related Variable on the Number of Non-Native Species per Basin … Both analyses underline the predominant role of the three human variables that together represent more than 70% of the independent effect.",
+          "url": "https://doi.org/10.1371/journal.pbio.0060028.t002"
+        },
+        {
+          "id": "lep-e3", "kind": "text", "label": "Discussion ¶2", "section": "Discussion",
+          "quote": "The “biotic resistance” hypothesis cannot explain the pattern of fish invasions observed, because no negative relationship between native and non-native species richness was found after controlling for the effects of environmental conditions, propagule pressure, and habitat disturbance. This means that regional species-rich communities are not necessarily a barrier against the establishment of non-native species [17].",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2225436/"
+        },
+        {
+          "id": "lep-d1", "kind": "data", "label": "Dataset S1", "section": "Supporting Information — Dataset S1",
+          "quote": "Names and Invasion Levels of the 1,055 River Basins. The three invasion levels are those used in Figure 1A (i.e., the percentage of non-native species per basin). (i) [ 0%–5% ]; (ii) ]5%–25%]; (iii) ]25%–95% ]. Longitude and latitude at the river mouth was also provided for the 1,055 river basins.",
+          "url": "https://doi.org/10.1371/journal.pbio.0060028.sd001"
+        }
+      ]
+    },
+    {
+      "id": "petruzzella2018",
+      "shortName": "Petruzzella et al. 2018",
+      "authors": "Petruzzella A, Manschot J, van Leeuwen CHA, Grutters BMC, Bakker ES",
+      "year": 2018,
+      "title": "Mechanisms of invasion resistance of aquatic plant communities",
+      "journal": "Frontiers in Plant Science 9: 134",
+      "doi": "10.3389/fpls.2018.00134",
+      "doiUrl": "https://doi.org/10.3389/fpls.2018.00134",
+      "pmcid": "PMC5811644",
+      "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5811644/",
+      "license": "CC BY (open access)",
+      "taxon": "Submerged macrophytes",
+      "system": "72 greenhouse mesocosms (10 L), NIOO-KNAW, the Netherlands",
+      "scale": "Local, community (mesocosm) grain",
+      "color": "#047857",
+      "verdict": "Supported",
+      "verdictLabel": "Supported — resistance increases with native richness (via selection / functional identity)",
+      "meaningFamily": "A",
+      "meaningLabel": "Diversity (richness) confers resistance",
+      "oneLiner": "In controlled mesocosms, native submerged plants — especially rooted, functionally similar species — sharply reduce colonisation and growth of the invader Lagarosiphon major.",
+      "hiKnowledge": {
+        "inWorkbook": false,
+        "note": "Published after the Hi Knowledge workbook was compiled (searches up to ~2016). Coded here with the workbook's own categories: native biodiversity = number of native species (+ functional group); resistance = establishment success (colonisation) and biomass of exotic species; experimental, enclosure, freshwater."
+      },
+      "hoce": {
+        "H": {
+          "headline": "Species-richer native plant communities resist invasion better — through complementarity, selection, or limiting similarity.",
+          "details": [
+            { "label": "Claim tested", "value": "Elton's prediction that species-richer communities are more resistant, decomposed into three explicit sub-hypotheses (H1 presence, H2 richness, H3 functional similarity)." },
+            { "label": "Mechanism assumed", "value": "Resource competition (nutrients, space) — complementarity, selection/sampling effect, limiting similarity." },
+            { "label": "Predicted signature", "value": "Invader colonisation and growth decline with native richness and are lowest with rooted (functionally similar) natives." },
+            { "label": "Invasion stage", "value": "Establishment (colonisation by drifting fragments and early growth)." }
+          ],
+          "sourceIds": ["pet-h1", "pet-h2"]
+        },
+        "O": {
+          "headline": "Manipulated native richness (0, 1, 2, 4 spp.) × functional group; invader colonisation (roots in sediment), root/shoot dry weight, root:shoot ratio and RGR.",
+          "details": [
+            { "label": "Predictor (biodiversity)", "value": "Native species richness 0/1/2/4 and functional-group identity (rooted vs. non-rooted vs. mixture); 12 treatments × 6 replicates." },
+            { "label": "Response (resistance)", "value": "Colonisation (≥1 fragment rooted in sediment); invader root DW, shoot DW, root:shoot ratio, relative growth rate." },
+            { "label": "Propagule pressure", "value": "Held constant: two 15-cm apical fragments of L. major dropped into every mesocosm." },
+            { "label": "Analysis", "value": "Fisher's exact test; general/generalised linear mixed models (block random); Loreau–Hector additive partitioning of diversity effects." },
+            { "label": "Design", "value": "Manipulative, full-factorial greenhouse experiment, 10 weeks (summer 2016)." }
+          ],
+          "sourceIds": ["pet-o1", "pet-o2", "pet-o3"]
+        },
+        "C": {
+          "headline": "Small spatial scale, constant density and propagule input; nutrient-rich sediment, low-nutrient water — mimicking restored shallow lakes.",
+          "details": [
+            { "label": "Ecosystem", "value": "Submerged freshwater plant communities of NW Europe (M. spicatum, P. perfoliatus, C. demersum, U. vulgaris)." },
+            { "label": "Invader", "value": "Lagarosiphon major (South African, rooted, submerged; EPPO-listed)." },
+            { "label": "Environmental setting", "value": "Greenhouse, 16/8 h light, 16–21 °C; sediment as main nutrient source, transparent water column." },
+            { "label": "Controlled away", "value": "Extrinsic covariates (disturbance, climate, resource heterogeneity) that the authors link to the large-scale ‘paradox’." },
+            { "label": "Caveat", "value": "U. vulgaris died back during the experiment, allowing more colonisation in its treatments." }
+          ],
+          "sourceIds": ["pet-c1", "pet-c2", "pet-c3"]
+        },
+        "E": {
+          "headline": "Supports: colonisation 66.7 % on bare sediment vs. 7.6 % with natives (OR = 0.045, p = 0.002); invader growth falls with richness; strongest effect from rooted natives.",
+          "details": [
+            { "label": "Presence of natives", "value": "4/6 bare mesocosms colonised vs. 5/66 vegetated (odds ratio 0.045, p = 0.002)." },
+            { "label": "Monocultures (Table 2)", "value": "Rooted M. spicatum / P. perfoliatus cut invader shoot DW and RGR at p < 0.001; non-rooted species had weak or no effect on root DW and RGR." },
+            { "label": "Richness (Figs 1–2)", "value": "Root formation, root and shoot biomass, root:shoot and RGR of the invader decreased with native richness." },
+            { "label": "Mechanism (Figs 3–4)", "value": "Native biomass overyielded by 29.2 % in 4-species mixtures, mainly via a selection effect (complementarity slightly negative)." },
+            { "label": "Verdict", "value": "Supported — but driven by which species are present, not richness per se." }
+          ],
+          "sourceIds": ["pet-e1", "pet-e2", "pet-e3", "pet-e4"]
+        }
+      },
+      "sources": [
+        {
+          "id": "pet-h1", "kind": "text", "label": "Introduction ¶2", "section": "Introduction",
+          "quote": "The biotic resistance hypothesis proposed by Elton (1958) predicts that species-richer communities are more resistant to invasions than species-poorer communities. At small spatial scales, this hypothesis has been largely supported … However, opposite patterns are observed at larger spatial scales, where species-richer communities are not more resistance to invasion (Stohlgren et al., 1999; Levine, 2000).",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5811644/"
+        },
+        {
+          "id": "pet-h2", "kind": "text", "label": "Introduction ¶4", "section": "Introduction",
+          "quote": "We tested the following three hypotheses: (1) invader establishment success is greatest in the absence of a native plant community (i.e., no resistance present); (2) invader establishment success is lower in plant communities with greater native species richness, due to complementary and/or selection effects; and (3) invader establishment success would be lowest in rooted plant communities, based on the limiting similarity theory as the invader is a rooted submerged species.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5811644/"
+        },
+        {
+          "id": "pet-o1", "kind": "table", "label": "Table 1", "section": "Materials and Methods — Table 1",
+          "quote": "Overview of the 12 treatments used in the mesocosm experiment. … Bare sediment (0); M, P, C, U monocultures (1); M + P, C + U, M + C, M + U, P + C, P + U (2); M + P + C + U (4).",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5811644/"
+        },
+        {
+          "id": "pet-o2", "kind": "text", "label": "Methods: Harvest", "section": "Materials and Methods — Plant Harvest and Data Collection",
+          "quote": "We measured invader establishment success in terms of the ability of the fragments to colonize and grow. We defined successful invader colonization as at least one fragment of the invader having its roots attached in the sediment … Invader growth was defined as biomass increase (dry weight, DW).",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5811644/"
+        },
+        {
+          "id": "pet-o3", "kind": "text", "label": "Methods: Design", "section": "Materials and Methods — Experimental Design",
+          "quote": "After the establishment of the native plant community … we introduced two L. major propagules per mesocosm. … Invader fragments were not planted in the sediment but were dropped into the mesocosms simulating how alien species arrive in a new area where a native community is already established.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5811644/"
+        },
+        {
+          "id": "pet-c1", "kind": "text", "label": "Methods: Design", "section": "Materials and Methods — Experimental Design",
+          "quote": "To evaluate the effects of native community diversity on the invader establishment success of L. major, we established 72 mesocosms in a greenhouse under controlled conditions (with a set regime of 16/8 h light/dark, 16–21°C night/day) at Netherlands Institute of Ecology (NIOO-KNAW) during the summer of 2016 (July–September) in Netherlands.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5811644/"
+        },
+        {
+          "id": "pet-c2", "kind": "text", "label": "Discussion ¶6", "section": "Discussion",
+          "quote": "As such, our experiment represents a situation in which the water layer is transparent and relatively low in nutrients, whereas the sediment is more nutrient rich. This is a rather common situation in many restored shallow water bodies …",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5811644/"
+        },
+        {
+          "id": "pet-c3", "kind": "text", "label": "Discussion ¶7", "section": "Discussion",
+          "quote": "Thus, it is difficult to determine whether the diversity effect on invasion resistance results purely from the species interactions or include the interaction with covarying environmental factors. Controlled mesocosms experiments, such as we performed, allow us to disentangle the role of the effect of species richness, excluding such covariation.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5811644/"
+        },
+        {
+          "id": "pet-e1", "kind": "text", "label": "Results ¶1", "section": "Results",
+          "quote": "The invading species L. major had fragments with roots attached to the sediment in only 5 out of 66 mesocosms in which native plants were present (7.6 % colonized). Whereas in the treatment with bare sediment invader fragments attached with roots to the sediment in 4 out of 6 mesocosms (66.7% colonized, which was significantly higher than when native plants were present, odds ratio = 0.045, p = 0.002).",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5811644/"
+        },
+        {
+          "id": "pet-e2", "kind": "table", "label": "Table 2", "section": "Results — Table 2",
+          "quote": "Results of general linear mixed effects model (General LMM) using contrasts between the bare sediment mesocosms (set as intercept) and the effects of native species monocultures … on root dry weight, shoot dry weight, root:shoot ratio, and relative growth rate (RGR) of the invader Lagarosiphon major.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5811644/"
+        },
+        {
+          "id": "pet-e3", "kind": "figure", "label": "Figs 1–4", "section": "Results — Figures 1–4",
+          "quote": "With increasing species richness of the native plant community, the growth of L. major decreased. … Native biomass at the highest species richness level (4 species) was 29.2% more than the average biomass of monocultures, indicating overyielding. The positive net diversity effect was mainly caused by a selection effect (Figure 4), while the complementarity effect was slightly negative.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5811644/"
+        },
+        {
+          "id": "pet-e4", "kind": "text", "label": "Discussion ¶3", "section": "Discussion",
+          "quote": "The partitioning of the biodiversity effect into these two mechanisms showed that the decrease of invader growth would not be explained by native species richness per se, but perhaps more specifically by competition between the invader and a particular native species and/or functional group which was indicated by the selection effect.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5811644/"
+        }
+      ]
+    },
+    {
+      "id": "cuthbert2018",
+      "shortName": "Cuthbert et al. 2018",
+      "authors": "Cuthbert RN, Dickey JWE, McMorrow C, Laverty C, Dick JTA",
+      "year": 2018,
+      "title": "Resistance is futile: lack of predator switching and a preference for native prey predict the success of an invasive prey species",
+      "journal": "Royal Society Open Science 5: 180339",
+      "doi": "10.1098/rsos.180339",
+      "doiUrl": "https://doi.org/10.1098/rsos.180339",
+      "pmcid": "PMC6124139",
+      "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6124139/",
+      "license": "CC BY (open access)",
+      "taxon": "Stream macroinvertebrates",
+      "system": "Laboratory arenas; animals from streams and ponds in Northern Ireland, UK",
+      "scale": "Individual predator–prey interaction",
+      "color": "#b45309",
+      "verdict": "Conditional",
+      "verdictLabel": "Conditional — resistance apparent with one prey, lost when native prey are also available",
+      "meaningFamily": "B",
+      "meaningLabel": "Resident enemies (predation) confer resistance",
+      "oneLiner": "A native predatory amphipod eats the invasive amphipod as readily as native mayflies when offered alone, but preferentially eats natives when both are present — so predation-based resistance fails.",
+      "hiKnowledge": {
+        "inWorkbook": false,
+        "note": "Published after the workbook. Closest workbook categories: native biodiversity = ‘Other’ (a resident predator plus alternative native prey, not a richness gradient); resistance = survival of exotic individuals (predation); experimental, lab, freshwater."
+      },
+      "hoce": {
+        "H": {
+          "headline": "Resident predators can prevent establishment of an invader — but only if they do not prefer native prey; richness can work against resistance.",
+          "details": [
+            { "label": "Claim tested", "value": "Biotic resistance via predation: a native predator should suppress the invasive prey species." },
+            { "label": "Mechanism assumed", "value": "Consumption (predator functional response, prey switching, prey preference) — not competition." },
+            { "label": "Predicted signature", "value": "Invasion success if the invader suffers low predation because the predator does not switch and prefers native prey." },
+            { "label": "Role of diversity", "value": "Additional native prey species dilute predation on the invader (diversity can reduce resistance)." }
+          ],
+          "sourceIds": ["cut-h1", "cut-h2"]
+        },
+        "O": {
+          "headline": "Functional responses (prey eaten vs. density, single prey) and Chesson's selectivity index across seven native:invader ratios (two prey).",
+          "details": [
+            { "label": "Resident community", "value": "One native predator (Gammarus duebeni celticus) + one native alternative prey (mayfly Baetis rhodani)." },
+            { "label": "Response (resistance)", "value": "Number of invasive Crangonyx pseudogracilis eaten (mortality); preference α relative to native prey." },
+            { "label": "Experiment 1", "value": "Single prey at densities 2, 4, 8, 16, 32 (n = 3), 24 h; logistic regression + Rogers' random predator equation, 2,000 bootstraps." },
+            { "label": "Experiment 2", "value": "Both prey at ratios 2:28 … 28:2 (n = 6), 3 h with replacement; Chesson's α, beta-regression." },
+            { "label": "Design", "value": "Manipulative laboratory behaviour experiment." }
+          ],
+          "sourceIds": ["cut-o1", "cut-o2"]
+        },
+        "C": {
+          "headline": "Small arenas at 12 °C; field-collected animals; resistance depends on whether alternative native prey are present.",
+          "details": [
+            { "label": "Ecosystem", "value": "Freshwater streams and ponds, County Down & Antrim, Northern Ireland." },
+            { "label": "Setting", "value": "Laboratory arenas (8 cm diameter), 12 ± 2 °C, 12 L:12 D, predators starved 24 h." },
+            { "label": "Critical condition", "value": "Single-prey vs. multi-prey context — the outcome flips between the two experiments." },
+            { "label": "Field pattern", "value": "C. pseudogracilis is known to invade species-rich freshwater habitats despite native amphipod predators." }
+          ],
+          "sourceIds": ["cut-c1", "cut-h2"]
+        },
+        "E": {
+          "headline": "Contradicts in realistic context: similar type II FRs alone, but strong preference for native prey when combined (χ² = 59.29, p < 0.001) → resistance ‘futile’.",
+          "details": [
+            { "label": "Experiment 1 (Fig. 1)", "value": "Type II FRs for both prey (first-order terms −0.07 native, −0.05 invasive, p < 0.001); 95 % CIs overlap — the invader is eaten as readily as the native when alone." },
+            { "label": "Experiment 2 (Fig. 2)", "value": "Disproportionately more native mayflies eaten at all proportions; no switching." },
+            { "label": "Statistics", "value": "Preference χ² = 59.29 (df 1); proportion χ² = 64.50 (df 6); prey × proportion χ² = 20.20 (df 6, p = 0.003)." },
+            { "label": "Authors' conclusion", "value": "Invader populations ‘may be alleviated of resistance’ by predators that prefer native prey." },
+            { "label": "Verdict", "value": "Conditional / contradicting: apparent resistance disappears when native prey co-occur." }
+          ],
+          "sourceIds": ["cut-e1", "cut-e2", "cut-e3"]
+        }
+      },
+      "sources": [
+        {
+          "id": "cut-h1", "kind": "text", "label": "Introduction ¶2", "section": "Introduction",
+          "quote": "This is critical, as patterns of prey switching and prey preferences by predators have implications for the stability of prey populations and hence the degree of biotic resistance that community members exert on invasive species. … the latter scenarios could help predict if an invasive species would encounter high biotic resistance, and hence fail, or low biotic resistance, and hence invade successfully.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6124139/"
+        },
+        {
+          "id": "cut-h2", "kind": "text", "label": "Introduction ¶3", "section": "Introduction",
+          "quote": "In this study, a common field pattern is examined, where an invasive amphipod, Crangonyx pseudogracilis, invades species-rich freshwater habitats, but faces predation by resident native amphipods [9,10]. A pattern of invasion success is theoretically likely, and hence predictable, if the invader suffers low biotic resistance from the native predator due to lack of prey switching and high preference for native prey, thus facilitating the invader.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6124139/"
+        },
+        {
+          "id": "cut-o1", "kind": "text", "label": "Methods ¶2", "section": "Material and methods",
+          "quote": "In Experiment 1, for the two prey species separately, five prey densities (2, 4, 8, 16 and 32; n = 3 replicates per density) were introduced … In Experiment 2, the two prey species combined were presented to individual predators for 3 h at seven prey species ratios (2 : 28, 4 : 26, 8 : 22, 15 : 15, 22 : 8, 26 : 4, 28 : 2; n = 6 replicates per ratio).",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6124139/"
+        },
+        {
+          "id": "cut-o2", "kind": "text", "label": "Methods ¶3", "section": "Material and methods",
+          "quote": "In Experiment 1, logistic regression was used to infer FR forms, whereby a type II response is indicated by a significantly negative first-order term. … In Experiment 2, Chesson's selectivity index [15,16] assuming prey replacement was used to determine preferences between prey across the varying prey proportions … In the two prey systems, values of 0.5 are indicative of no selectivity.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6124139/"
+        },
+        {
+          "id": "cut-c1", "kind": "text", "label": "Methods ¶1", "section": "Material and methods",
+          "quote": "Each species was transported to the Queen's University Belfast laboratory in source water and maintained separately in continuously aerated source water with stream flora and fauna supplied ad libitum at 12°C (±2°C) and a 12 L : 12 D regime.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6124139/"
+        },
+        {
+          "id": "cut-e1", "kind": "figure", "label": "Fig. 1", "section": "Results — Experiment 1 / Figure 1",
+          "quote": "In Experiment 1, destabilizing type II FRs were detected for predation on each prey species (B. rhodani, first-order term = −0.07, p < 0.001; C. pseudogracilis, first-order term = −0.05, p < 0.001). … confidence intervals overlapped across all prey densities, and thus, similarities for prey in attack rate and handling time parameters can be deduced (figure 1).",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6124139/"
+        },
+        {
+          "id": "cut-e2", "kind": "figure", "label": "Fig. 2", "section": "Results — Experiment 2 / Figure 2",
+          "quote": "In Experiment 2, however, significantly disproportionately more B. rhodani were consumed by G. d. celticus at all prey proportions, indicating a lack of switching between prey and consistent preferential predation of the native B. rhodani over the invasive C. pseudogracilis (figure 2). Chesson's indices indicated a significant preference for B. rhodani over C. pseudogracilis overall (χ2 = 59.29, d.f. = 1, p < 0.001).",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6124139/"
+        },
+        {
+          "id": "cut-e3", "kind": "text", "label": "Discussion ¶1", "section": "Discussion",
+          "quote": "The biotic resistance hypothesis posits that non-native species can be prevented from establishing and spreading … due to resident predators and competitors in the recipient area, with higher species richness conducive to higher resistance [20]. However, we demonstrate that C. pseudogracilis populations may be alleviated of resistance by predators which disproportionately consume higher levels of native prey across relative prey availabilities.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6124139/"
+        },
+        {
+          "id": "cut-d1", "kind": "data", "label": "Supp. data", "section": "Supplementary material — rsos180339supp1.csv / supp2.csv",
+          "quote": "Supplementary Material: Functional response data; Prey switching data (raw replicate counts used to draw the charts in this app).",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6124139/"
+        }
+      ]
+    }
+  ],
+  "evidence": {
+    "leprieur2008": {
+      "correlations": [
+        { "hypothesis": "Human activity", "variable": "Gross domestic product", "rs": 0.55, "p": "<0.0001", "significant": true },
+        { "hypothesis": "Human activity", "variable": "Percentage of urban area", "rs": 0.556, "p": "<0.0001", "significant": true },
+        { "hypothesis": "Human activity", "variable": "Population density", "rs": 0.306, "p": "<0.0001", "significant": true },
+        { "hypothesis": "Biotic acceptance", "variable": "Number of native species", "rs": 0.093, "p": "0.062", "significant": false },
+        { "hypothesis": "Biotic acceptance", "variable": "Altitudinal range", "rs": 0.264, "p": "<0.0001", "significant": true },
+        { "hypothesis": "Biotic acceptance", "variable": "Basin area", "rs": 0.175, "p": "<0.0001", "significant": true },
+        { "hypothesis": "Biotic acceptance", "variable": "Net primary productivity", "rs": -0.008, "p": "0.842", "significant": false },
+        { "hypothesis": "Biotic resistance", "variable": "Number of native species", "rs": -0.034, "p": "0.400", "significant": false }
+      ],
+      "partitioning": [
+        { "variable": "Gross domestic product", "group": "Human activity", "effect": 43.06, "ciLow": 36.68, "ciHigh": 45.08 },
+        { "variable": "Basin area", "group": "Environment (biotic acceptance)", "effect": 15.08, "ciLow": 9.96, "ciHigh": 19.06 },
+        { "variable": "Percentage of urban area", "group": "Human activity", "effect": 13.94, "ciLow": 10.93, "ciHigh": 16.63 },
+        { "variable": "Population density", "group": "Human activity", "effect": 13.36, "ciLow": 11.63, "ciHigh": 14.91 },
+        { "variable": "Altitudinal range", "group": "Environment (biotic acceptance)", "effect": 7.11, "ciLow": 4.24, "ciHigh": 10.23 },
+        { "variable": "Number of native species", "group": "Native richness", "effect": 5.16, "ciLow": 3.57, "ciHigh": 7.46 },
+        { "variable": "Net primary productivity", "group": "Environment (biotic acceptance)", "effect": 2.26, "ciLow": 1.35, "ciHigh": 4.63 }
+      ],
+      "invasionLevels": [
+        { "level": "0–5 %", "basins": 544, "nativeSpecies": 8363 },
+        { "level": "5–25 %", "basins": 240, "nativeSpecies": 2257 },
+        { "level": "25–95 %", "basins": 271, "nativeSpecies": 1241 }
+      ],
+      "sourceIds": { "correlations": "lep-e1", "partitioning": "lep-e2", "levels": "lep-d1" }
+    },
+    "petruzzella2018": {
+      "colonization": [
+        { "treatment": "Bare sediment", "colonized": 4, "total": 6 },
+        { "treatment": "Native plants present", "colonized": 5, "total": 66 }
+      ],
+      "monocultures": [
+        { "metric": "Shoot DW", "unit": "g", "treatment": "Bare sediment", "group": "Bare", "mean": 1.71, "sd": 0.25, "t": null, "p": "—", "significant": false },
+        { "metric": "Shoot DW", "unit": "g", "treatment": "M. spicatum", "group": "Rooted", "mean": 0.91, "sd": 0.21, "t": -6.65, "p": "<0.001", "significant": true },
+        { "metric": "Shoot DW", "unit": "g", "treatment": "P. perfoliatus", "group": "Rooted", "mean": 1.0, "sd": 0.16, "t": -5.93, "p": "<0.001", "significant": true },
+        { "metric": "Shoot DW", "unit": "g", "treatment": "C. demersum", "group": "Non-rooted", "mean": 1.42, "sd": 0.18, "t": -2.38, "p": "0.026", "significant": true },
+        { "metric": "Shoot DW", "unit": "g", "treatment": "U. vulgaris", "group": "Non-rooted", "mean": 1.44, "sd": 0.28, "t": -2.25, "p": "0.035", "significant": true },
+        { "metric": "Root DW", "unit": "g (as printed in Table 2; ln-transformed for analysis)", "treatment": "Bare sediment", "group": "Bare", "mean": 59.42, "sd": 77.3, "t": null, "p": "—", "significant": false },
+        { "metric": "Root DW", "unit": "g (as printed in Table 2; ln-transformed for analysis)", "treatment": "M. spicatum", "group": "Rooted", "mean": 0.05, "sd": 0.1, "t": -3.64, "p": "0.001", "significant": true },
+        { "metric": "Root DW", "unit": "g (as printed in Table 2; ln-transformed for analysis)", "treatment": "P. perfoliatus", "group": "Rooted", "mean": 3.37, "sd": 2.5, "t": -3.04, "p": "0.006", "significant": true },
+        { "metric": "Root DW", "unit": "g (as printed in Table 2; ln-transformed for analysis)", "treatment": "C. demersum", "group": "Non-rooted", "mean": 14.37, "sd": 10.2, "t": -1.72, "p": "0.100", "significant": false },
+        { "metric": "Root DW", "unit": "g (as printed in Table 2; ln-transformed for analysis)", "treatment": "U. vulgaris", "group": "Non-rooted", "mean": 87.57, "sd": 118.4, "t": -0.03, "p": "0.968", "significant": false },
+        { "metric": "Root:shoot", "unit": "ratio", "treatment": "Bare sediment", "group": "Bare", "mean": 0.033, "sd": 0.039, "t": null, "p": "—", "significant": false },
+        { "metric": "Root:shoot", "unit": "ratio", "treatment": "M. spicatum", "group": "Rooted", "mean": 0, "sd": 0, "t": -3.08, "p": "0.005", "significant": true },
+        { "metric": "Root:shoot", "unit": "ratio", "treatment": "P. perfoliatus", "group": "Rooted", "mean": 0.003, "sd": 0.002, "t": -2.38, "p": "0.026", "significant": true },
+        { "metric": "Root:shoot", "unit": "ratio", "treatment": "C. demersum", "group": "Non-rooted", "mean": 0.011, "sd": 0.01, "t": -1.35, "p": "0.189", "significant": false },
+        { "metric": "Root:shoot", "unit": "ratio", "treatment": "U. vulgaris", "group": "Non-rooted", "mean": 0.058, "sd": 0.071, "t": 0.33, "p": "0.741", "significant": false },
+        { "metric": "RGR", "unit": "g g⁻¹ DW day⁻¹", "treatment": "Bare sediment", "group": "Bare", "mean": 0.026, "sd": 0.003, "t": null, "p": "—", "significant": false },
+        { "metric": "RGR", "unit": "g g⁻¹ DW day⁻¹", "treatment": "M. spicatum", "group": "Rooted", "mean": 0.014, "sd": 0.004, "t": -6.81, "p": "<0.001", "significant": true },
+        { "metric": "RGR", "unit": "g g⁻¹ DW day⁻¹", "treatment": "P. perfoliatus", "group": "Rooted", "mean": 0.016, "sd": 0.003, "t": -5.77, "p": "<0.001", "significant": true },
+        { "metric": "RGR", "unit": "g g⁻¹ DW day⁻¹", "treatment": "C. demersum", "group": "Non-rooted", "mean": 0.022, "sd": 0.002, "t": -2.08, "p": "0.050", "significant": false },
+        { "metric": "RGR", "unit": "g g⁻¹ DW day⁻¹", "treatment": "U. vulgaris", "group": "Non-rooted", "mean": 0.023, "sd": 0.004, "t": -1.6, "p": "0.123", "significant": false }
+      ],
+      "overyielding": { "percent": 29.2, "rootedMonoBiomass": "3.54 ± 0.43 g (n = 12)", "nonRootedMonoBiomass": "0.48 ± 0.52 g (n = 12)" },
+      "sourceIds": { "colonization": "pet-e1", "monocultures": "pet-e2", "overyielding": "pet-e3" }
+    },
+    "cuthbert2018": {
+      "frParameters": [
+        { "prey": "Baetis rhodani", "status": "native", "firstOrderTerm": -0.07, "p": "<0.001" },
+        { "prey": "Crangonyx pseudogracilis", "status": "invasive", "firstOrderTerm": -0.05, "p": "<0.001" }
+      ],
+      "frPoints": [],
+      "switching": [],
+      "stats": [
+        { "label": "Preference (prey)", "value": "χ² = 59.29, df = 1, p < 0.001" },
+        { "label": "Proportion supplied", "value": "χ² = 64.50, df = 6, p < 0.001" },
+        { "label": "Prey × proportion", "value": "χ² = 20.20, df = 6, p = 0.003" },
+        { "label": "Control survival", "value": "100 % in both experiments" }
+      ],
+      "dataOrigin": "frPoints and switching are filled at build time from the authors' supplementary CSV files (src/data/supplementary_summary.json).",
+      "sourceIds": { "fr": "cut-e1", "switching": "cut-e2", "stats": "cut-e2" }
+    }
+  }
+}
