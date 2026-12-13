@@ -1,7 +1,7 @@
 # Biotic Resistance in Freshwater Ecosystems — Interactive H–O–C–E Explorer
 
 **Project:** EcoAIRE (TIB) Candidate Screening Task — Ref. 44/2026  
-**Live Application (GitHub Pages):** `https://<your-github-username>.github.io/<your-repo-name>/` *(update after enabling GitHub Pages — see [Deployment](#deploying-to-github-pages))*
+**Live Application (GitHub Pages):** [https://taqihaider7.github.io/EcoAIRE-visualization-app/](https://taqihaider7.github.io/EcoAIRE-visualization-app/)
 
 An interactive, client-side web application exploring how the **Biotic Resistance Hypothesis (`BR`)** from the [Hi Knowledge Invasion Biology Hypothesis Network](https://hi-knowledge.org/invasion-biology/) is interpreted, operationalized, and empirically tested across **three open-access freshwater publications**. Every coded claim and chart traces directly back to verbatim passages, tables, figures, and archived datasets.
 
