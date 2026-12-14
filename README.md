@@ -1,9 +1,9 @@
-# Biotic Resistance in Freshwater Ecosystems — Interactive H–O–C–E Explorer
+# LimnoLens — Freshwater Biotic Resistance Explorer (H–O–C–E)
 
 **Project:** EcoAIRE (TIB) Candidate Screening Task — Ref. 44/2026  
 **Live Application (GitHub Pages):** [https://taqihaider7.github.io/EcoAIRE-visualization-app/](https://taqihaider7.github.io/EcoAIRE-visualization-app/)
 
-An interactive, client-side web application exploring how the **Biotic Resistance Hypothesis (`BR`)** from the [Hi Knowledge Invasion Biology Hypothesis Network](https://hi-knowledge.org/invasion-biology/) is interpreted, operationalized, and empirically tested across **three freshwater publications drawn strictly from the official Hi Knowledge Excel workbook** (`Hi-K_Biotic_resistance.xlsx`, Rows **#95**, **#71**, and **#144**). Every coded claim and chart traces directly back to verbatim excerpts, tables, figures, and DOIs.
+**LimnoLens** is an interactive, client-side web application exploring how the **Biotic Resistance Hypothesis (`BR`)** from the [Hi Knowledge Invasion Biology Hypothesis Network](https://hi-knowledge.org/invasion-biology/) is interpreted, operationalized, and empirically tested across **three freshwater publications drawn strictly from the official Hi Knowledge Excel workbook** (`Hi-K_Biotic_resistance.xlsx`, Rows **#95**, **#71**, and **#144**). Every coded claim and interactive chart traces directly back to verbatim excerpts, tables, figures, and DOIs.
 
 ---
 

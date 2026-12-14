@@ -33,7 +33,6 @@ const SHORT_LABEL: Record<string, string> = {
   TEN: 'Tens rule',
 };
 
-// Clean non-overlapping coordinates (760 x 405): BR centered, its 6 direct neighbors on inner ring, other 5 on outer ring
 const POS: Record<string, [number, number]> = {
   BR: [315, 200],
   ER: [185, 110],
@@ -143,7 +142,7 @@ function NodeInspector({ node }: { node: HikNode }) {
       <div>
         <div className="flex items-center justify-between gap-2">
           <span className="rounded bg-river-100 px-2 py-0.5 font-mono text-xs font-bold text-river-900">{node.id}</span>
-          <span className="font-mono text-xs text-slate-500">n = {total} in network</span>
+          <span className="font-mono text-xs text-slate-500">n = {total}</span>
         </div>
         <h4 className="mt-2 font-serif text-xl font-semibold text-river-900">{node.name}</h4>
         <div className="mt-4 space-y-2.5">
@@ -164,27 +163,23 @@ function NodeInspector({ node }: { node: HikNode }) {
             );
           })}
         </div>
-        <div className="mt-4">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Connected hypotheses ({connected.length})</p>
-          <div className="mt-1.5 flex flex-wrap gap-1.5">
-            {connected.map((id) => (
-              <span key={id} className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-slate-700">
-                {id}
-              </span>
-            ))}
-          </div>
+        <div className="mt-4 flex flex-wrap gap-1.5">
+          {connected.map((id) => (
+            <span key={id} className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-slate-700">
+              {id}
+            </span>
+          ))}
         </div>
       </div>
 
-      <div className="mt-5 border-t border-slate-100 pt-3 text-xs text-slate-500">
-        <p className="font-mono text-[11px] text-slate-600">{node.excel_filename}</p>
+      <div className="mt-5 border-t border-slate-100 pt-3 text-xs">
         <a
           href={`https://v2020.hi-knowledge.org/invasion-biology/excel/${node.excel_filename}`}
           target="_blank"
           rel="noreferrer"
-          className="mt-1 inline-flex items-center gap-1 font-medium text-river-700 hover:underline"
+          className="inline-flex items-center gap-1 font-medium text-river-700 hover:underline"
         >
-          Official Hi Knowledge workbook <ExternalLink className="h-3 w-3" />
+          {node.excel_filename} <ExternalLink className="h-3 w-3" />
         </a>
       </div>
     </Card>
@@ -205,10 +200,10 @@ export function HiKnowledgeExplorer() {
     const map = new Map<string, { Supported: number; Undecided: number; Questioned: number; total: number }>();
     for (const row of subset.design_x_verdict) {
       const label = row.design.startsWith('Observational')
-        ? 'Observational / correlational'
+        ? 'Observational'
         : row.design === 'Experimental'
           ? 'Experimental'
-          : 'Experimental & observational';
+          : 'Mixed';
       const cur = map.get(label) ?? { Supported: 0, Undecided: 0, Questioned: 0, total: 0 };
       if (row.verdict === 'Supported' || row.verdict === 'Undecided' || row.verdict === 'Questioned') {
         cur[row.verdict] += row.n;
@@ -229,40 +224,28 @@ export function HiKnowledgeExplorer() {
         s.authors.toLowerCase().includes(q) ||
         s.title.toLowerCase().includes(q) ||
         s.year.includes(q) ||
-        s.susceptibilityMeasure.toLowerCase().includes(q) ||
-        s.taxa.some((t) => t.toLowerCase().includes(q))
+        s.susceptibilityMeasure.toLowerCase().includes(q)
       );
     });
   }, [query, verdictFilter, focalOnly]);
 
   return (
     <div className="space-y-8">
-      <SectionHeader eyebrow="Task 1 · Hi Knowledge Invasion Biology Network" title="Where Biotic Resistance sits in the network & Excel workbook">
-        Reproduced directly from the archived Hi Knowledge files (<code className="whitespace-nowrap font-mono text-xs">Biology_v1.json</code>{' '}
-        and <code className="whitespace-nowrap font-mono text-xs">Hi-K_Biotic_resistance.xlsx</code>). All three focal studies in this app are
-        rows inside the official freshwater subset below (<strong>#71, #95, #144</strong>).
+      <SectionHeader eyebrow="Hi Knowledge Network" title="Biotic Resistance in the official corpus">
+        Click any hypothesis node or inspect the 20 freshwater rows from{' '}
+        <code className="whitespace-nowrap font-mono text-xs">Hi-K_Biotic_resistance.xlsx</code>.
       </SectionHeader>
 
       <div className="grid gap-5 lg:grid-cols-[1.6fr_1fr]">
-        <Card className="p-5">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <h3 className="font-serif text-lg font-semibold text-river-900">12-hypothesis network (centered on BR)</h3>
-            <span className="text-xs text-slate-500">Click any node to inspect evidence counts</span>
-          </div>
+        <Card className="p-4 sm:p-5">
           <NetworkGraph activeId={activeNodeId} onSelect={setActiveNodeId} />
         </Card>
         <NodeInspector node={activeNode} />
       </div>
 
       <section>
-        <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h3 className="font-serif text-2xl font-semibold text-river-900">Design × verdict split in Hi-K_Biotic_resistance.xlsx</h3>
-            <p className="text-sm text-slate-600">
-              Both globally and in freshwater, <strong>observational</strong> tests mostly question biotic resistance while{' '}
-              <strong>experimental</strong> tests mostly support it.
-            </p>
-          </div>
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+          <h3 className="font-serif text-xl font-semibold text-river-900">Design × verdict split</h3>
           <Segmented<Scope>
             label="Workbook scope"
             value={scope}
@@ -276,11 +259,10 @@ export function HiKnowledgeExplorer() {
 
         <div className="grid gap-5 lg:grid-cols-[1.35fr_1fr]">
           <Card className="p-5">
-            <h4 className="font-serif text-lg font-semibold text-river-900">Verdict by study design</h4>
-            <div className="mt-4 space-y-4">
+            <div className="space-y-4">
               {designGroups.map(([label, stats]) => (
                 <div key={label}>
-                  <div className="mb-1.5 flex items-baseline justify-between text-sm">
+                  <div className="mb-1 flex items-baseline justify-between text-sm">
                     <span className="font-medium text-slate-800">{label}</span>
                     <span className="font-mono text-xs text-slate-500">n = {stats.total}</span>
                   </div>
@@ -301,15 +283,10 @@ export function HiKnowledgeExplorer() {
                       );
                     })}
                   </div>
-                  <div className="mt-1 flex flex-wrap gap-3 font-mono text-[11px] text-slate-500">
-                    <span>Supported: {stats.Supported}</span>
-                    <span>Undecided: {stats.Undecided}</span>
-                    <span>Questioned: {stats.Questioned}</span>
-                  </div>
                 </div>
               ))}
             </div>
-            <div className="mt-5 flex flex-wrap gap-4 border-t border-slate-100 pt-3 text-xs text-slate-600">
+            <div className="mt-4 flex flex-wrap gap-4 border-t border-slate-100 pt-3 text-xs text-slate-600">
               {(['Supported', 'Undecided', 'Questioned'] as const).map((v) => (
                 <span key={v} className="inline-flex items-center gap-1.5">
                   <span className="h-2.5 w-2.5 rounded-sm" style={{ background: VERDICT_COLORS[v] }} /> {v}
@@ -319,18 +296,15 @@ export function HiKnowledgeExplorer() {
           </Card>
 
           <Card className="p-5">
-            <h4 className="font-serif text-lg font-semibold text-river-900">Operational measures used ({scope})</h4>
-            <p className="mt-1 text-xs text-slate-500">How resistance / susceptibility is measured in the workbook:</p>
+            <h4 className="font-serif text-base font-semibold text-river-900">Resistance metrics ({scope})</h4>
             <ul className="mt-3 space-y-2 text-sm">
               {Object.entries(subset.susceptibility_measure)
-                .slice(0, 6)
+                .slice(0, 5)
                 .map(([m, n]) => (
                   <li key={m}>
                     <div className="flex justify-between text-xs">
                       <span className="text-slate-700">{m}</span>
-                      <span className="font-mono text-slate-500">
-                        {n} ({Math.round((n / subset.n) * 100)}%)
-                      </span>
+                      <span className="font-mono text-slate-500">{n}</span>
                     </div>
                     <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-slate-100">
                       <div className="h-full rounded-full bg-river-500" style={{ width: `${(n / subset.n) * 100}%` }} />
@@ -343,14 +317,8 @@ export function HiKnowledgeExplorer() {
       </section>
 
       <section>
-        <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h3 className="font-serif text-2xl font-semibold text-river-900">All {hik.freshwater.n} freshwater rows in Hi-K_Biotic_resistance.xlsx</h3>
-            <p className="text-sm text-slate-600">
-              All three focal studies are highlighted directly in the official workbook: <strong>#71 Gu et al. (2014)</strong>,{' '}
-              <strong>#95 Leprieur et al. (2008)</strong>, and <strong>#144 Sperfeld et al. (2010)</strong>.
-            </p>
-          </div>
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+          <h3 className="font-serif text-xl font-semibold text-river-900">Freshwater rows (n = {hik.freshwater.n})</h3>
           <div className="flex flex-wrap items-center gap-2">
             <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700">
               <input type="checkbox" className="accent-river-700" checked={focalOnly} onChange={(e) => setFocalOnly(e.target.checked)} />
@@ -362,7 +330,7 @@ export function HiKnowledgeExplorer() {
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Filter author, title, metric..."
+                placeholder="Filter rows..."
                 className="rounded-lg border border-slate-300 bg-white py-1.5 pl-8 pr-3 text-sm text-slate-800 placeholder:text-slate-400"
               />
             </label>
@@ -381,14 +349,14 @@ export function HiKnowledgeExplorer() {
         </div>
 
         <Card className="overflow-x-auto">
-          <table className="w-full min-w-[780px] text-left text-sm">
+          <table className="w-full min-w-[760px] text-left text-sm">
             <thead>
               <tr className="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wider text-slate-500">
                 <th className="px-3 py-2.5 font-semibold">Row</th>
                 <th className="px-3 py-2.5 font-semibold">Study</th>
                 <th className="px-3 py-2.5 font-semibold">Verdict</th>
-                <th className="px-3 py-2.5 font-semibold">Biodiversity → Resistance measure</th>
-                <th className="px-3 py-2.5 font-semibold">Design / Setting</th>
+                <th className="px-3 py-2.5 font-semibold">Measures</th>
+                <th className="px-3 py-2.5 font-semibold">Design</th>
               </tr>
             </thead>
             <tbody>
@@ -400,13 +368,11 @@ export function HiKnowledgeExplorer() {
                     <td className="px-3 py-2.5">
                       <p className="font-medium text-slate-800">
                         {s.authors} ({s.year})
-                        {focal && (
-                          <span className={`ml-2 rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold ${focal.badge}`}>Focal study</span>
-                        )}
+                        {focal && <span className={`ml-2 rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold ${focal.badge}`}>Focal</span>}
                       </p>
                       <p className="mt-0.5 text-xs text-slate-600">{s.title}</p>
                       {focal && (
-                        <div className="mt-1.5">
+                        <div className="mt-1">
                           <SourceBadge id={focal.sourceId} compact />
                         </div>
                       )}
@@ -415,24 +381,15 @@ export function HiKnowledgeExplorer() {
                       <VerdictPill verdict={s.verdict} />
                     </td>
                     <td className="px-3 py-2.5 text-xs text-slate-600">
-                      <span className="font-medium text-slate-700">{s.biodiversityMeasure}</span> → {s.susceptibilityMeasure}
+                      {s.biodiversityMeasure} → {s.susceptibilityMeasure}
                     </td>
                     <td className="px-3 py-2.5 text-xs text-slate-600">
                       {s.design}
-                      <span className="block text-slate-400">
-                        {s.setting} · {s.habitat}
-                      </span>
+                      <span className="block text-slate-400">{s.setting}</span>
                     </td>
                   </tr>
                 );
               })}
-              {filteredFreshwater.length === 0 && (
-                <tr>
-                  <td colSpan={5} className="px-4 py-8 text-center text-sm text-slate-500">
-                    No freshwater rows match the current filter.
-                  </td>
-                </tr>
-              )}
             </tbody>
           </table>
         </Card>
