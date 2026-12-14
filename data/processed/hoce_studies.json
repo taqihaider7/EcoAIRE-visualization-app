@@ -3,7 +3,7 @@
     "id": "BR",
     "name": "Biotic resistance hypothesis",
     "definition": "An ecosystem with high biodiversity is more resistant against non-native species than an ecosystem with lower biodiversity.",
-    "origin": "Elton (1958) The Ecology of Invasions by Animals and Plants; formalised in the Hi Knowledge hypothesis network (Jeschke & Heger 2018, Invasion Biology: Hypotheses and Evidence, CABI).",
+    "origin": "Elton (1958) The Ecology of Invasions by Animals and Plants; formalised in the Hi Knowledge Invasion Biology Hypothesis Network (Jeschke & Heger 2018, CABI).",
     "hiKnowledgeUrl": "https://hi-knowledge.org/invasion-biology/"
   },
   "studies": [
@@ -13,121 +13,120 @@
       "authors": "Leprieur F, Beauchard O, Blanchet S, Oberdorff T, Brosse S",
       "year": 2008,
       "title": "Fish invasions in the world's river systems: when natural processes are blurred by human activities",
-      "journal": "PLoS Biology 6(2): e28",
+      "journal": "PLoS Biology 6(2): e28 (pp. 404–410)",
       "doi": "10.1371/journal.pbio.0060028",
       "doiUrl": "https://doi.org/10.1371/journal.pbio.0060028",
-      "pmcid": "PMC2225436",
-      "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2225436/",
-      "license": "CC BY (open access)",
+      "fullTextUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2225436/",
+      "fullTextLabel": "PMC2225436",
+      "access": "Open access (CC BY)",
       "taxon": "Freshwater fishes",
-      "system": "1,055 river basins worldwide",
+      "system": "1,055 river basins worldwide (597 modeled)",
       "scale": "Global, river-basin grain",
       "color": "#be123c",
       "verdict": "Questioned",
       "verdictLabel": "Questioned — no negative native/non-native richness relationship",
       "meaningFamily": "A",
-      "meaningLabel": "Diversity (richness) confers resistance",
-      "oneLiner": "Across the world's river basins, native fish richness does not predict fewer established non-native fishes once human activity is controlled for.",
+      "meaningLabel": "Pre-establishment taxonomic richness resistance",
+      "oneLiner": "Across the world's river basins, native fish richness does not impede non-native fish richness once human activity and abiotic conditions are controlled for.",
       "hiKnowledge": {
         "inWorkbook": true,
         "excelRow": 95,
         "workbookVerdict": "Questioned",
-        "note": "Coded in Hi-K_Biotic_resistance.xlsx, sheet 'Relevant papers', row 95: measure of native biodiversity = number of native species; measure of resistance = number of exotic species; observational, field, freshwater."
+        "biodiversityMeasure": "Number of native species",
+        "susceptibilityMeasure": "Number of exotic species",
+        "note": "Hi-K_Biotic_resistance.xlsx, sheet 'Relevant papers', row 95: QuantitativeS · Observational or correlational · Field · Freshwater · Global (6 continents)."
       },
       "hoce": {
         "H": {
-          "headline": "Species-rich communities impede establishment, so native and non-native richness should be negatively related.",
+          "headline": "Species-rich native assemblages are highly competitive and impede establishment, so native and non-native richness should correlate negatively.",
           "details": [
-            { "label": "Claim tested", "value": "Biotic resistance as one of three competing, not mutually exclusive hypotheses (with ‘human activity’ and ‘biotic acceptance’)." },
-            { "label": "Mechanism assumed", "value": "Competition: species-rich communities are ‘highly competitive’." },
-            { "label": "Predicted signature", "value": "Negative correlation between native and non-native species richness across basins." },
+            { "label": "Claim tested", "value": "Biotic resistance pitted against ‘human activity’ (propagule pressure & disturbance) and ‘biotic acceptance’ (shared abiotic favourability)." },
+            { "label": "Mechanism assumed", "value": "Competitive niche saturation: species-rich communities are ‘highly competitive’." },
+            { "label": "Predicted signature", "value": "Negative relationship between native and non-native fish species richness per basin." },
             { "label": "Invasion stage", "value": "Establishment and spread (not initial dispersal)." }
           ],
           "sourceIds": ["lep-h1", "lep-h2"]
         },
         "O": {
-          "headline": "Native species richness per basin vs. residual number of established non-native species (Poisson GLM residuals, Spearman rs; hierarchical partitioning).",
+          "headline": "Native fish richness per basin vs. residual established non-native richness (Poisson GLM residuals, Spearman rs; hierarchical partitioning).",
           "details": [
-            { "label": "Predictor (biodiversity)", "value": "Number of native fish species per river basin." },
-            { "label": "Response (resistance)", "value": "Number of established (self-reproducing) non-native fish species per basin." },
-            { "label": "Covariates controlled", "value": "Altitudinal range, basin area, net primary productivity, GDP, % urban area, population density." },
-            { "label": "Analysis", "value": "Spearman rank correlation with residuals of a Poisson GLM; hierarchical partitioning of 128 sub-models; 1,000 bootstrap subsets of 100 basins." },
-            { "label": "Sample", "value": "597 basins with all seven variables (1,055 basins mapped; >40,000 occurrences of 9,968 species)." },
-            { "label": "Design", "value": "Observational / correlational macroecology." }
+            { "label": "Predictor (biodiversity)", "value": "Number of native fish species per river basin (Hi-K: Number of native species)." },
+            { "label": "Response (resistance)", "value": "Number of established, self-reproducing non-native fish species per basin (Hi-K: Number of exotic species)." },
+            { "label": "Covariates controlled", "value": "Altitudinal range, basin area, net primary productivity (NPP), GDP, % urban area, population density." },
+            { "label": "Analysis", "value": "Spearman rank correlation on Poisson GLM residuals; hierarchical partitioning across 128 sub-models; 1,000 bootstrap subsets of 100 basins." },
+            { "label": "Design", "value": "Observational / correlational global synthesis (n = 597 modeled; 1,055 basins / 9,968 species mapped)." }
           ],
           "sourceIds": ["lep-o1", "lep-o2", "lep-o3"]
         },
         "C": {
-          "headline": "Global extent; basins as ‘biogeographical islands’; human propagule pressure and disturbance vary widely between basins.",
+          "headline": "Global river basins acting as ‘biogeographical islands’, where human propagule pressure varies enormously across economies.",
           "details": [
-            { "label": "Ecosystem", "value": "Rivers and their drainage basins on all continents (excluding estuarine-only species)." },
-            { "label": "Spatial grain / extent", "value": "Whole river basin / >80 % of Earth's land surface." },
-            { "label": "Key contextual factor", "value": "Human activity (GDP, urbanisation, population) as surrogate for propagule pressure and habitat disturbance." },
-            { "label": "Why freshwater fish", "value": "Widely introduced; basins separated by land/ocean barriers, letting natural and human drivers be separated." },
-            { "label": "Time", "value": "Contemporary snapshot of established species (no temporal manipulation)." }
+            { "label": "Ecosystem", "value": "Freshwater river drainage basins across all inhabited continents (>80 % of continental land surface)." },
+            { "label": "Spatial grain / extent", "value": "Whole river basin / global extent (0.5° × 0.5° GIS grid)." },
+            { "label": "Key contextual driver", "value": "Economic and demographic footprint (GDP, urbanisation, population density) as surrogates for propagule pressure and river disturbance." },
+            { "label": "Why freshwater fishes", "value": "Widely introduced globally; basins separated by land/ocean barriers allow disentangling natural and human drivers." }
           ],
           "sourceIds": ["lep-c1", "lep-c2"]
         },
         "E": {
-          "headline": "Contradicts / does not support: rs = −0.034, p = 0.400; native richness explains 5.2 % of independent effect vs. ~70 % for human variables.",
+          "headline": "Questioned: rs = −0.034 (p = 0.400) for native richness; human activity accounts for 70.36 % of independent effect vs. 5.16 % for native richness.",
           "details": [
-            { "label": "Biotic-resistance test", "value": "Native richness vs. non-native residuals: rs = −0.034, p = 0.400 (n = 597) — Table 1." },
-            { "label": "Competing explanation", "value": "GDP rs = 0.550, % urban area rs = 0.556, population density rs = 0.306 (all p < 0.0001)." },
-            { "label": "Independent effects", "value": "GDP 43.06 %, urban 13.94 %, population 13.36 % vs. native richness 5.16 % — Table 2." },
-            { "label": "Authors' conclusion", "value": "Regional species-rich communities are not necessarily a barrier; consistent with absence of biotic resistance at broad scales." },
-            { "label": "Verdict", "value": "Questioned (same as Hi Knowledge coding)." }
+            { "label": "Biotic resistance test", "value": "Native species richness vs. non-native residuals: rs = −0.034, p = 0.400 (n = 597) — Table 1." },
+            { "label": "Human activity test", "value": "GDP rs = 0.550, % urban area rs = 0.556, population density rs = 0.306 (all p < 0.0001) — Table 1." },
+            { "label": "Independent effects", "value": "GDP 43.06 %, urban 13.94 %, population 13.36 % (70.36 % combined) vs. native richness 5.16 % — Table 2." },
+            { "label": "Verdict (Hi-K Row 95)", "value": "Questioned — regional native richness is not a barrier against fish establishment at global scale." }
           ],
           "sourceIds": ["lep-e1", "lep-e2", "lep-e3"]
         }
       },
       "sources": [
         {
-          "id": "lep-h1", "kind": "text", "label": "Introduction ¶2", "section": "Introduction",
+          "id": "lep-h1", "kind": "text", "label": "Introduction ¶2", "section": "Introduction (p. 405)",
           "quote": "In contrast, the “biotic resistance” hypothesis predicts that species-poor communities will host more non-native species than species-rich communities, the latter being highly competitive and hence readily impede the establishment of non-native species [11,17]. Therefore, a negative relationship is expected between native and non-native species richness.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2225436/"
         },
         {
-          "id": "lep-h2", "kind": "text", "label": "Introduction ¶2", "section": "Introduction",
+          "id": "lep-h2", "kind": "text", "label": "Introduction ¶2", "section": "Introduction (p. 405)",
           "quote": "The “human activity” hypothesis refers to the three stages of the invasion process (initial dispersal, establishment, and spread), whereas the “biotic resistance” and “biotic acceptance” hypotheses address only the establishment and spread stages [12].",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2225436/"
         },
         {
-          "id": "lep-o1", "kind": "text", "label": "Methods: Databases", "section": "Materials and Methods — Databases",
+          "id": "lep-o1", "kind": "text", "label": "Methods: Databases", "section": "Materials and Methods — Databases (p. 408)",
           "quote": "The environmental and human databases contain seven variables selected to test (i) the “human activity” hypothesis: human population density (number of people km−2), percentage of urban area and purchase power parity GDP (in US$); (ii) the “biotic acceptance” hypothesis: number of native fish species, basin area (km2), altitudinal range (m), net primary productivity (NPP in kg-carbon m−2 year−1), and (iii) the “biotic resistance hypothesis”: number of native fish species.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2225436/"
         },
         {
-          "id": "lep-o2", "kind": "text", "label": "Methods: Modelling", "section": "Materials and Methods — Modelling method",
+          "id": "lep-o2", "kind": "text", "label": "Methods: Modelling", "section": "Materials and Methods — Modelling method (p. 409)",
           "quote": "Lastly, to test the “biotic resistance” hypothesis, we analysed the form and the significance of the relationship between the number of native species and the residuals from a GLM explaining the number of non-native species by using independent variables related to the “biotic acceptance” and “human activity” hypotheses (i.e., altitudinal range, basin area, net primary productivity, GDP, percentage of urban area, and population density).",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2225436/"
         },
         {
-          "id": "lep-o3", "kind": "text", "label": "Methods: Databases", "section": "Materials and Methods — Databases",
+          "id": "lep-o3", "kind": "text", "label": "Methods: Databases", "section": "Materials and Methods — Databases (p. 408)",
           "quote": "We considered as non-native a species (i) that did not historically occur in a given basin and (ii) that was successfully established, i.e., self-reproducing populations. Estuarine species with no freshwater life stage were not considered in our analyses.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2225436/"
         },
         {
-          "id": "lep-c1", "kind": "text", "label": "Introduction ¶3", "section": "Introduction",
+          "id": "lep-c1", "kind": "text", "label": "Introduction ¶3", "section": "Introduction (p. 405)",
           "quote": "Second, as rivers are separated from one another by barriers insurmountable for freshwater fish (land or ocean), they form kind of “biogeographical islands”, whose space is delimited [15]. This implies that the natural and human factors shaping global patterns of non-native species richness can be easily separated.",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2225436/"
         },
         {
-          "id": "lep-c2", "kind": "figure", "label": "Fig. 1", "section": "Results — Figure 1",
+          "id": "lep-c2", "kind": "figure", "label": "Fig. 1", "section": "Results — Figure 1 (p. 406)",
           "quote": "Worldwide Distribution of Non-Native Freshwater Fish. (A) The percentage of non-native species per basin … The maps were drawn using species occurrence data for 9,968 species in 1,055 river basins covering more than 80% of continental areas worldwide.",
           "url": "https://doi.org/10.1371/journal.pbio.0060028.g001"
         },
         {
-          "id": "lep-e1", "kind": "table", "label": "Table 1", "section": "Results — Table 1",
+          "id": "lep-e1", "kind": "table", "label": "Table 1", "section": "Results — Table 1 (p. 407)",
           "quote": "Spearman Rank Correlation (rs) between the Number of Non-Native Fish Species (Residuals) and Each Explanatory Variable … (n = 597). Biotic resistance hypothesis — Number of native species: rs –0.034, p 0.400.",
           "url": "https://doi.org/10.1371/journal.pbio.0060028.t001"
         },
         {
-          "id": "lep-e2", "kind": "table", "label": "Table 2", "section": "Results — Table 2",
+          "id": "lep-e2", "kind": "table", "label": "Table 2", "section": "Results — Table 2 (p. 407)",
           "quote": "Independent Effect of Each Environmental and Human Activity–Related Variable on the Number of Non-Native Species per Basin … Both analyses underline the predominant role of the three human variables that together represent more than 70% of the independent effect.",
           "url": "https://doi.org/10.1371/journal.pbio.0060028.t002"
         },
         {
-          "id": "lep-e3", "kind": "text", "label": "Discussion ¶2", "section": "Discussion",
+          "id": "lep-e3", "kind": "text", "label": "Discussion ¶2", "section": "Discussion (p. 406)",
           "quote": "The “biotic resistance” hypothesis cannot explain the pattern of fish invasions observed, because no negative relationship between native and non-native species richness was found after controlling for the effects of environmental conditions, propagule pressure, and habitat disturbance. This means that regional species-rich communities are not necessarily a barrier against the establishment of non-native species [17].",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2225436/"
         },
@@ -139,252 +138,262 @@
       ]
     },
     {
-      "id": "petruzzella2018",
-      "shortName": "Petruzzella et al. 2018",
-      "authors": "Petruzzella A, Manschot J, van Leeuwen CHA, Grutters BMC, Bakker ES",
-      "year": 2018,
-      "title": "Mechanisms of invasion resistance of aquatic plant communities",
-      "journal": "Frontiers in Plant Science 9: 134",
-      "doi": "10.3389/fpls.2018.00134",
-      "doiUrl": "https://doi.org/10.3389/fpls.2018.00134",
-      "pmcid": "PMC5811644",
-      "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5811644/",
-      "license": "CC BY (open access)",
-      "taxon": "Submerged macrophytes",
-      "system": "72 greenhouse mesocosms (10 L), NIOO-KNAW, the Netherlands",
-      "scale": "Local, community (mesocosm) grain",
+      "id": "gu2014",
+      "shortName": "Gu et al. 2014",
+      "authors": "Gu DE, Luo D, Xu M, Ma GM, Mu XD, Luo JR, Hu YC",
+      "year": 2014,
+      "title": "Species diversity defends against the invasion of Nile tilapia (Oreochromis niloticus)",
+      "journal": "Knowledge and Management of Aquatic Ecosystems 414: 07 (pp. 1–11)",
+      "doi": "10.1051/kmae/2014018",
+      "doiUrl": "https://doi.org/10.1051/kmae/2014018",
+      "fullTextUrl": "https://www.kmae-journal.org/articles/kmae/full_html/2014/01/kmae140018/kmae140018.html",
+      "fullTextLabel": "KMAE Open Access",
+      "access": "Open access (EDP Sciences / ONEMA)",
+      "taxon": "Freshwater fishes (Nile tilapia & native cyprinids)",
+      "system": "Pearl & Jianjiang Rivers + 450 L mesocosms, Guangdong, China",
+      "scale": "Regional river sites & local mesocosms",
       "color": "#047857",
       "verdict": "Supported",
-      "verdictLabel": "Supported — resistance increases with native richness (via selection / functional identity)",
-      "meaningFamily": "A",
-      "meaningLabel": "Diversity (richness) confers resistance",
-      "oneLiner": "In controlled mesocosms, native submerged plants — especially rooted, functionally similar species — sharply reduce colonisation and growth of the invader Lagarosiphon major.",
+      "verdictLabel": "Supported — higher native fish richness reduces tilapia biomass and growth",
+      "meaningFamily": "B",
+      "meaningLabel": "Post-establishment suppression of invader biomass & growth",
+      "oneLiner": "Higher native fish richness suppresses both field biomass and experimental somatic growth of already-established invasive Nile tilapia.",
       "hiKnowledge": {
-        "inWorkbook": false,
-        "note": "Published after the Hi Knowledge workbook was compiled (searches up to ~2016). Coded here with the workbook's own categories: native biodiversity = number of native species (+ functional group); resistance = establishment success (colonisation) and biomass of exotic species; experimental, enclosure, freshwater."
+        "inWorkbook": true,
+        "excelRow": 71,
+        "workbookVerdict": "Supported",
+        "biodiversityMeasure": "Number of native species",
+        "susceptibilityMeasure": "Biomass of exotic species",
+        "note": "Hi-K_Biotic_resistance.xlsx, sheet 'Relevant papers', row 71: QuantitativeS · Experimental · Lab/Field · Freshwater · Asia."
       },
       "hoce": {
         "H": {
-          "headline": "Species-richer native plant communities resist invasion better — through complementarity, selection, or limiting similarity.",
+          "headline": "Greater native fish richness defends against an already-established invader by suppressing its biomass and somatic growth.",
           "details": [
-            { "label": "Claim tested", "value": "Elton's prediction that species-richer communities are more resistant, decomposed into three explicit sub-hypotheses (H1 presence, H2 richness, H3 functional similarity)." },
-            { "label": "Mechanism assumed", "value": "Resource competition (nutrients, space) — complementarity, selection/sampling effect, limiting similarity." },
-            { "label": "Predicted signature", "value": "Invader colonisation and growth decline with native richness and are lowest with rooted (functionally similar) natives." },
-            { "label": "Invasion stage", "value": "Establishment (colonisation by drifting fragments and early growth)." }
+            { "label": "Claim tested", "value": "Elton's biotic resistance extended explicitly to post-establishment performance: how native diversity suppresses established Nile tilapia." },
+            { "label": "Mechanism assumed", "value": "More complete resource use and niche overlap among co-occurring native fishes on local/river scales." },
+            { "label": "Predicted signature", "value": "Negative relationship between native fish species richness and Nile tilapia biomass (field) and relative growth (mesocosms)." },
+            { "label": "Invasion stage", "value": "Post-establishment persistence & biomass growth (explicitly NOT initial establishment)." }
           ],
-          "sourceIds": ["pet-h1", "pet-h2"]
+          "sourceIds": ["gu-h1", "gu-h2"]
         },
         "O": {
-          "headline": "Manipulated native richness (0, 1, 2, 4 spp.) × functional group; invader colonisation (roots in sediment), root/shoot dry weight, root:shoot ratio and RGR.",
+          "headline": "Paired field fishery surveys (5 river sites, 16 surveys: species richness vs. tilapia weight & weight ratio) + substitutive mesocosms (1–5 species: relative growth).",
           "details": [
-            { "label": "Predictor (biodiversity)", "value": "Native species richness 0/1/2/4 and functional-group identity (rooted vs. non-rooted vs. mixture); 12 treatments × 6 replicates." },
-            { "label": "Response (resistance)", "value": "Colonisation (≥1 fragment rooted in sediment); invader root DW, shoot DW, root:shoot ratio, relative growth rate." },
-            { "label": "Propagule pressure", "value": "Held constant: two 15-cm apical fragments of L. major dropped into every mesocosm." },
-            { "label": "Analysis", "value": "Fisher's exact test; general/generalised linear mixed models (block random); Loreau–Hector additive partitioning of diversity effects." },
-            { "label": "Design", "value": "Manipulative, full-factorial greenhouse experiment, 10 weeks (summer 2016)." }
+            { "label": "Predictor (biodiversity)", "value": "Site/survey fish species richness (25–59 spp. across sites) and manipulated richness (1, 2, 3, 4, 5 fish spp. using 4 native carps)." },
+            { "label": "Response (resistance)", "value": "Field: total catch weight (kg) and ln(weight ratio R = W_tilapia / W_all). Lab: 2-week juvenile relative growth (final − initial)/initial." },
+            { "label": "Experimental design", "value": "Substitutive design in 450 L mesocosms (three 150 L units each; 20 fish/unit; 3 replicates/treatment; constant total density)." },
+            { "label": "Analysis", "value": "Linear regressions + ANOVA F-test (field); one-way ANOVA + linear regression across richness levels (mesocosms) in SPSS 16.0." },
+            { "label": "Design", "value": "Combined observational field surveys + manipulative outdoor mesocosm experiment." }
           ],
-          "sourceIds": ["pet-o1", "pet-o2", "pet-o3"]
+          "sourceIds": ["gu-o1", "gu-o2", "gu-o3"]
         },
         "C": {
-          "headline": "Small spatial scale, constant density and propagule input; nutrient-rich sediment, low-nutrient water — mimicking restored shallow lakes.",
+          "headline": "Subtropical South China rivers where Nile tilapia already overwinter and breed; freshwater salinity constant, lake-seeded mesocosms.",
           "details": [
-            { "label": "Ecosystem", "value": "Submerged freshwater plant communities of NW Europe (M. spicatum, P. perfoliatus, C. demersum, U. vulgaris)." },
-            { "label": "Invader", "value": "Lagarosiphon major (South African, rooted, submerged; EPPO-listed)." },
-            { "label": "Environmental setting", "value": "Greenhouse, 16/8 h light, 16–21 °C; sediment as main nutrient source, transparent water column." },
-            { "label": "Controlled away", "value": "Extrinsic covariates (disturbance, climate, resource heterogeneity) that the authors link to the large-scale ‘paradox’." },
-            { "label": "Caveat", "value": "U. vulgaris died back during the experiment, allowing more colonisation in its treatments." }
+            { "label": "Field rivers", "value": "5 traditional fishing sites across Pearl River (Zhaoqing, Shaoguan, Huizhou) and Jianjiang River (Meihua, Huazhou), Aug 2011–Oct 2013." },
+            { "label": "Focal invader", "value": "Nile tilapia (Oreochromis niloticus, incl. hybrids) — omnivorous, fast-growing aquaculture escapee established in wild rivers." },
+            { "label": "Native assemblage (Exp. 2)", "value": "Four abundant co-occurring native cyprinids: mud carp, crucian carp, grass carp, and common carp." },
+            { "label": "Abiotic notes", "value": "All sites are subtropical freshwater (no salinity gradient; mild winters permit overwintering), isolating biotic community effects." }
           ],
-          "sourceIds": ["pet-c1", "pet-c2", "pet-c3"]
+          "sourceIds": ["gu-c1", "gu-c2"]
         },
         "E": {
-          "headline": "Supports: colonisation 66.7 % on bare sediment vs. 7.6 % with natives (OR = 0.045, p = 0.002); invader growth falls with richness; strongest effect from rooted natives.",
+          "headline": "Supported in both field and lab: tilapia weight ratio declines sharply with richness (R² = 0.988 across sites, 0.798 across 16 surveys); growth drops 81 % from 1 to 5 spp.",
           "details": [
-            { "label": "Presence of natives", "value": "4/6 bare mesocosms colonised vs. 5/66 vegetated (odds ratio 0.045, p = 0.002)." },
-            { "label": "Monocultures (Table 2)", "value": "Rooted M. spicatum / P. perfoliatus cut invader shoot DW and RGR at p < 0.001; non-rooted species had weak or no effect on root DW and RGR." },
-            { "label": "Richness (Figs 1–2)", "value": "Root formation, root and shoot biomass, root:shoot and RGR of the invader decreased with native richness." },
-            { "label": "Mechanism (Figs 3–4)", "value": "Native biomass overyielded by 29.2 % in 4-species mixtures, mainly via a selection effect (complementarity slightly negative)." },
-            { "label": "Verdict", "value": "Supported — but driven by which species are present, not richness per se." }
+            { "label": "Field sites (Fig. 3)", "value": "ln(R_Nile tilapia) vs. site richness (5 sites): F = 254.8, P = 0.001, R² = 0.988." },
+            { "label": "All 16 surveys (Figs 4–5)", "value": "ln(R): F = 55.14, P < 0.001, R² = 0.798; total tilapia weight: F = 11.83, P = 0.004, R² = 0.458." },
+            { "label": "Mesocosms (Fig. 6)", "value": "Relative growth fell from 1.98 ± 0.11 (1 sp.) to 0.38 ± 0.05 (5 spp.); ANOVA F(4, 16) = 25.56, P < 0.001; linear R² = 0.673." },
+            { "label": "Verdict (Hi-K Row 71)", "value": "Supported — species diversity defends against Nile tilapia biomass and growth in both rivers and mesocosms." }
           ],
-          "sourceIds": ["pet-e1", "pet-e2", "pet-e3", "pet-e4"]
+          "sourceIds": ["gu-e1", "gu-e2", "gu-e3"]
         }
       },
       "sources": [
         {
-          "id": "pet-h1", "kind": "text", "label": "Introduction ¶2", "section": "Introduction",
-          "quote": "The biotic resistance hypothesis proposed by Elton (1958) predicts that species-richer communities are more resistant to invasions than species-poorer communities. At small spatial scales, this hypothesis has been largely supported … However, opposite patterns are observed at larger spatial scales, where species-richer communities are not more resistance to invasion (Stohlgren et al., 1999; Levine, 2000).",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5811644/"
+          "id": "gu-h1", "kind": "text", "label": "Introduction p. 07p2", "section": "Introduction (p. 07p2)",
+          "quote": "In many studies, biotic resistance refers to the ability of a natural community to resist the establishment of invaders … However, many communities have already been invaded; thus, understanding the effects of native diversity on established invaders is also necessary … Thus, exploring whether differences in native diversity influence the invader's biomass and growth will also test the theory of biotic resistance (Pyšek et al., 2008).",
+          "url": "https://doi.org/10.1051/kmae/2014018"
         },
         {
-          "id": "pet-h2", "kind": "text", "label": "Introduction ¶4", "section": "Introduction",
-          "quote": "We tested the following three hypotheses: (1) invader establishment success is greatest in the absence of a native plant community (i.e., no resistance present); (2) invader establishment success is lower in plant communities with greater native species richness, due to complementary and/or selection effects; and (3) invader establishment success would be lowest in rooted plant communities, based on the limiting similarity theory as the invader is a rooted submerged species.",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5811644/"
+          "id": "gu-h2", "kind": "text", "label": "Introduction p. 07p3", "section": "Introduction (p. 07p3)",
+          "quote": "We focus on addressing how native communities affect Nile tilapia populations that have been established, rather than how they influence tilapia's establishment or how Nile tilapia impacts native communities. Herein, we describe the results of a field survey and manipulative experiments to assess whether higher biodiversity defends against the invasion of Nile tilapia.",
+          "url": "https://doi.org/10.1051/kmae/2014018"
         },
         {
-          "id": "pet-o1", "kind": "table", "label": "Table 1", "section": "Materials and Methods — Table 1",
-          "quote": "Overview of the 12 treatments used in the mesocosm experiment. … Bare sediment (0); M, P, C, U monocultures (1); M + P, C + U, M + C, M + U, P + C, P + U (2); M + P + C + U (4).",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5811644/"
+          "id": "gu-o1", "kind": "text", "label": "Methods: Exp. 1", "section": "Methods — Experiment 1: Field Survey (p. 07p4)",
+          "quote": "The weight ratio and the total weight of Nile tilapia were used as a proxy of Nile tilapia biomass. The weight ratio of Nile tilapia was calculated with the following equation: RNile tilapia = WNile tilapia/WAll fishes … RNile tilapia was log-transformed, and linear regressions were used to determine whether species richness impacts RNile tilapia and the total weight of Nile tilapia in all of the surveys at all sites.",
+          "url": "https://doi.org/10.1051/kmae/2014018"
         },
         {
-          "id": "pet-o2", "kind": "text", "label": "Methods: Harvest", "section": "Materials and Methods — Plant Harvest and Data Collection",
-          "quote": "We measured invader establishment success in terms of the ability of the fragments to colonize and grow. We defined successful invader colonization as at least one fragment of the invader having its roots attached in the sediment … Invader growth was defined as biomass increase (dry weight, DW).",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5811644/"
+          "id": "gu-o2", "kind": "text", "label": "Methods: Exp. 2", "section": "Methods — Experiment 2: Laboratory Experiment (p. 07p4)",
+          "quote": "Four native fish species were used for the diversity treatments: mud carp (Carrhina molitorella …), crucian carp (Carassius auratus …), grass carp (Ctenopharyngodon idellus …) and common carp (Cyprinus carpio …). … The experimental design was substitutive; thus, the number of Nile tilapia and the total numbers of each species were the same in each group. All treatments were replicated three times.",
+          "url": "https://doi.org/10.1051/kmae/2014018"
         },
         {
-          "id": "pet-o3", "kind": "text", "label": "Methods: Design", "section": "Materials and Methods — Experimental Design",
-          "quote": "After the establishment of the native plant community … we introduced two L. major propagules per mesocosm. … Invader fragments were not planted in the sediment but were dropped into the mesocosms simulating how alien species arrive in a new area where a native community is already established.",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5811644/"
+          "id": "gu-o3", "kind": "text", "label": "Methods: Growth", "section": "Methods — Experiment 2 (p. 07p4–07p5)",
+          "quote": "There were 60 individuals in each mesocosm and 20 fishes in each ecological system. … The relative growth ((final g – initial g)/initial g) of Nile tilapia and the other four species was calculated and averaged for each mesocosm … compared across the richness treatments (one, two, three, four and five) with a one-way analysis of variance (ANOVA).",
+          "url": "https://doi.org/10.1051/kmae/2014018"
         },
         {
-          "id": "pet-c1", "kind": "text", "label": "Methods: Design", "section": "Materials and Methods — Experimental Design",
-          "quote": "To evaluate the effects of native community diversity on the invader establishment success of L. major, we established 72 mesocosms in a greenhouse under controlled conditions (with a set regime of 16/8 h light/dark, 16–21°C night/day) at Netherlands Institute of Ecology (NIOO-KNAW) during the summer of 2016 (July–September) in Netherlands.",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5811644/"
+          "id": "gu-c1", "kind": "figure", "label": "Fig. 1 & Methods", "section": "Methods — Field Survey & Figure 1 (p. 07p3)",
+          "quote": "Among the five sites, three (Zhaoqing, Shaoguan and Huizhou) are located in the Pearl River (one each in the Xijiang, Dongjiang and Beijiang Rivers). The other two sites (Meihua and Huazhou), belonging to the Jianjiang River basin, are located along the Meihuajiang and Jianjiang Rivers, respectively (Figure 1). Fish were sampled 16 times in all between August 2011 and October 2013.",
+          "url": "https://doi.org/10.1051/kmae/2014018"
         },
         {
-          "id": "pet-c2", "kind": "text", "label": "Discussion ¶6", "section": "Discussion",
-          "quote": "As such, our experiment represents a situation in which the water layer is transparent and relatively low in nutrients, whereas the sediment is more nutrient rich. This is a rather common situation in many restored shallow water bodies …",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5811644/"
+          "id": "gu-c2", "kind": "text", "label": "Discussion p. 07p8", "section": "Discussion (p. 07p8)",
+          "quote": "In addition, all sampling points in this study were from freshwater ecosystems, so salinity should not affect the results of this study. The characteristics of Nile tilapia and environmental factors in our study suggest that abiotic characteristics are not critical factors determining their invasion success. Instead, the structure of native communities may be important.",
+          "url": "https://doi.org/10.1051/kmae/2014018"
         },
         {
-          "id": "pet-c3", "kind": "text", "label": "Discussion ¶7", "section": "Discussion",
-          "quote": "Thus, it is difficult to determine whether the diversity effect on invasion resistance results purely from the species interactions or include the interaction with covarying environmental factors. Controlled mesocosms experiments, such as we performed, allow us to disentangle the role of the effect of species richness, excluding such covariation.",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5811644/"
+          "id": "gu-e1", "kind": "figure", "label": "Figs 2 & 3", "section": "Results — Experiment 1 (p. 07p5–07p6)",
+          "quote": "In the surveys of five sites, the total catch in each survey in Meihua, Huazhou, Shaoguan, Huizhou and Zhaoqing was, on average, 51.50, 40.50, 72.48, 192.77 and 325.93 kg, respectively, and the mean total catch of Nile tilapia was 28.93, 8.26, 2.21, 4.68 and 4.08 kg, respectively (Figure 2). … the weight ratio of Nile tilapia at each site was significantly and negatively related to the number of species (linear regression F = 254.8, P = 0.001, R2 = 0.988) (Figure 3).",
+          "url": "https://doi.org/10.1051/kmae/2014018"
         },
         {
-          "id": "pet-e1", "kind": "text", "label": "Results ¶1", "section": "Results",
-          "quote": "The invading species L. major had fragments with roots attached to the sediment in only 5 out of 66 mesocosms in which native plants were present (7.6 % colonized). Whereas in the treatment with bare sediment invader fragments attached with roots to the sediment in 4 out of 6 mesocosms (66.7% colonized, which was significantly higher than when native plants were present, odds ratio = 0.045, p = 0.002).",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5811644/"
+          "id": "gu-e2", "kind": "figure", "label": "Figs 4 & 5", "section": "Results — Experiment 1 (p. 07p6–07p7)",
+          "quote": "The weight ratio of Nile tilapia in each survey was significantly and negatively related to the number of species (linear regression: F = 55.14, P < 0.001, R2 = 0.798) (Figure 4). The total catch of Nile tilapia was also negatively related to the number of species in all 16 surveys (liner regression: F = 11.83, P = 0.004, R2 = 0.458) (Figure 5).",
+          "url": "https://doi.org/10.1051/kmae/2014018"
         },
         {
-          "id": "pet-e2", "kind": "table", "label": "Table 2", "section": "Results — Table 2",
-          "quote": "Results of general linear mixed effects model (General LMM) using contrasts between the bare sediment mesocosms (set as intercept) and the effects of native species monocultures … on root dry weight, shoot dry weight, root:shoot ratio, and relative growth rate (RGR) of the invader Lagarosiphon major.",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5811644/"
-        },
-        {
-          "id": "pet-e3", "kind": "figure", "label": "Figs 1–4", "section": "Results — Figures 1–4",
-          "quote": "With increasing species richness of the native plant community, the growth of L. major decreased. … Native biomass at the highest species richness level (4 species) was 29.2% more than the average biomass of monocultures, indicating overyielding. The positive net diversity effect was mainly caused by a selection effect (Figure 4), while the complementarity effect was slightly negative.",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5811644/"
-        },
-        {
-          "id": "pet-e4", "kind": "text", "label": "Discussion ¶3", "section": "Discussion",
-          "quote": "The partitioning of the biodiversity effect into these two mechanisms showed that the decrease of invader growth would not be explained by native species richness per se, but perhaps more specifically by competition between the invader and a particular native species and/or functional group which was indicated by the selection effect.",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5811644/"
+          "id": "gu-e3", "kind": "figure", "label": "Fig. 6", "section": "Results — Experiment 2 (p. 07p6 & p. 07p8)",
+          "quote": "The relative growth of Nile tilapia varied significantly among richness treatments (F (4, 16) = 25.56, P < 0.001). The relative growth in the one-, two-, three-, four- and five-species treatments was 1.98 ± 0.11, 1.02 ± 0.27, 0.89 ± 0.19, 0.64 ± 0.09 and 0.38 ± 0.05 grams, respectively. Species richness had significant negative effects on the growth of Nile tilapia (linear regression, F = 39.02, P < 0.001, R2 = 0.673) (Figure 6).",
+          "url": "https://doi.org/10.1051/kmae/2014018"
         }
       ]
     },
     {
-      "id": "cuthbert2018",
-      "shortName": "Cuthbert et al. 2018",
-      "authors": "Cuthbert RN, Dickey JWE, McMorrow C, Laverty C, Dick JTA",
-      "year": 2018,
-      "title": "Resistance is futile: lack of predator switching and a preference for native prey predict the success of an invasive prey species",
-      "journal": "Royal Society Open Science 5: 180339",
-      "doi": "10.1098/rsos.180339",
-      "doiUrl": "https://doi.org/10.1098/rsos.180339",
-      "pmcid": "PMC6124139",
-      "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6124139/",
-      "license": "CC BY (open access)",
-      "taxon": "Stream macroinvertebrates",
-      "system": "Laboratory arenas; animals from streams and ponds in Northern Ireland, UK",
-      "scale": "Individual predator–prey interaction",
+      "id": "sperfeld2010",
+      "shortName": "Sperfeld et al. 2010",
+      "authors": "Sperfeld E, Schmidtke A, Gaedke U, Weithoff G",
+      "year": 2010,
+      "title": "Productivity, herbivory, and species traits rather than diversity influence invasibility of experimental phytoplankton communities",
+      "journal": "Oecologia 163(4): 997–1010",
+      "doi": "10.1007/s00442-010-1594-4",
+      "doiUrl": "https://doi.org/10.1007/s00442-010-1594-4",
+      "fullTextUrl": "https://pubmed.ncbi.nlm.nih.gov/20213148/",
+      "fullTextLabel": "PubMed 20213148",
+      "access": "Subscription (Springer; quotes & tables extracted from full PDF)",
+      "taxon": "Freshwater phytoplankton & rotifer herbivore",
+      "system": "Semi-continuous 100 mL freshwater microcosms (Univ. of Potsdam)",
+      "scale": "Local microcosm food web (~20 invader generations)",
       "color": "#b45309",
-      "verdict": "Conditional",
-      "verdictLabel": "Conditional — resistance apparent with one prey, lost when native prey are also available",
-      "meaningFamily": "B",
-      "meaningLabel": "Resident enemies (predation) confer resistance",
-      "oneLiner": "A native predatory amphipod eats the invasive amphipod as readily as native mayflies when offered alone, but preferentially eats natives when both are present — so predation-based resistance fails.",
+      "verdict": "Undecided",
+      "verdictLabel": "Undecided — species richness has no effect; herbivory & traits drive opposite outcomes",
+      "meaningFamily": "C",
+      "meaningLabel": "Multi-trophic food-web & functional-trait resistance",
+      "oneLiner": "Manipulated phytoplankton richness has negligible effect on invasibility; instead, rotifer herbivory, nutrient supply, and resident/invader traits govern resistance in opposite directions for two invaders.",
       "hiKnowledge": {
-        "inWorkbook": false,
-        "note": "Published after the workbook. Closest workbook categories: native biodiversity = ‘Other’ (a resident predator plus alternative native prey, not a richness gradient); resistance = survival of exotic individuals (predation); experimental, lab, freshwater."
+        "inWorkbook": true,
+        "excelRow": 144,
+        "workbookVerdict": "Undecided",
+        "biodiversityMeasure": "Number of native species",
+        "susceptibilityMeasure": "Establishment success",
+        "note": "Hi-K_Biotic_resistance.xlsx, sheet 'Relevant papers', row 144: QuantitativeS · Experimental · Lab · Freshwater · Europe (12 algal species: 10 residents + 2 invaders)."
       },
       "hoce": {
         "H": {
-          "headline": "Resident predators can prevent establishment of an invader — but only if they do not prefer native prey; richness can work against resistance.",
+          "headline": "Community invasibility emerges from an interplay of productivity, diversity, top-down herbivory, and species traits — not taxonomic diversity in isolation.",
           "details": [
-            { "label": "Claim tested", "value": "Biotic resistance via predation: a native predator should suppress the invasive prey species." },
-            { "label": "Mechanism assumed", "value": "Consumption (predator functional response, prey switching, prey preference) — not competition." },
-            { "label": "Predicted signature", "value": "Invasion success if the invader suffers low predation because the predator does not switch and prefers native prey." },
-            { "label": "Role of diversity", "value": "Additional native prey species dilute predation on the invader (diversity can reduce resistance)." }
+            { "label": "Claim tested", "value": "Whether diversity reduces invasibility at local scale (via selection/complementarity) when productivity, generalist herbivory, and invader traits vary." },
+            { "label": "Mechanism assumed", "value": "Trophic mediation: herbivory both inflicts direct grazing mortality and indirectly relaxes resource competition among algae (Fig. 1)." },
+            { "label": "Predicted signature", "value": "Increased resource supply raises invasibility directly or via herbivory; outcomes depend on functional traits of both resident and invasive species." },
+            { "label": "Invasion stage", "value": "Establishment and multi-generation population growth (22 days ≈ 20 generations)." }
           ],
-          "sourceIds": ["cut-h1", "cut-h2"]
+          "sourceIds": ["spe-h1", "spe-h2"]
         },
         "O": {
-          "headline": "Functional responses (prey eaten vs. density, single prey) and Chesson's selectivity index across seven native:invader ratios (two prey).",
+          "headline": "Two microcosm experiments (Productivity: 10–640 µg P L⁻¹; Diversity: 3, 4, or 6 of 10 resident algae ± rotifer herbivore) measuring log₂ biomass ratio of two contrasting invaders.",
           "details": [
-            { "label": "Resident community", "value": "One native predator (Gammarus duebeni celticus) + one native alternative prey (mayfly Baetis rhodani)." },
-            { "label": "Response (resistance)", "value": "Number of invasive Crangonyx pseudogracilis eaten (mortality); preference α relative to native prey." },
-            { "label": "Experiment 1", "value": "Single prey at densities 2, 4, 8, 16, 32 (n = 3), 24 h; logistic regression + Rogers' random predator equation, 2,000 bootstraps." },
-            { "label": "Experiment 2", "value": "Both prey at ratios 2:28 … 28:2 (n = 6), 3 h with replacement; Chesson's α, beta-regression." },
-            { "label": "Design", "value": "Manipulative laboratory behaviour experiment." }
+            { "label": "Predictor (biodiversity)", "value": "Initial resident richness (3, 4, 6 spp. × 10 random compositions; Table 1) plus realized day-14 species richness (S) and Shannon diversity (H')." },
+            { "label": "Response (invasibility)", "value": "Eq. 1: log₂(invader biomass day 36 / day 14) separately for C. raciborskii and Cryptomonas sp. (>0 = increase, <0 = decline; Eq. 2 ZRV if undetected)." },
+            { "label": "Trophic & abiotic factors", "value": "Generalist rotifer herbivore Brachionus calyciflorus (± herbivory; geometric mean density) × 7 nutrient levels (10–640 µg P L⁻¹)." },
+            { "label": "Analysis", "value": "Linear, quadratic & multiple linear regressions (Table 2), t-tests, and PCA of resident species proportions (Canoco)." },
+            { "label": "Design", "value": "Manipulative laboratory microcosm experiments (100 mL WC freshwater medium, 20 % dilution every 2 days, 36 days)." }
           ],
-          "sourceIds": ["cut-o1", "cut-o2"]
+          "sourceIds": ["spe-o1", "spe-o2", "spe-o3"]
         },
         "C": {
-          "headline": "Small arenas at 12 °C; field-collected animals; resistance depends on whether alternative native prey are present.",
+          "headline": "Pelagic freshwater microcosms (free-floating algae + generalist grazer) spanning oligotrophic to hypertrophic lake nutrient regimes.",
           "details": [
-            { "label": "Ecosystem", "value": "Freshwater streams and ponds, County Down & Antrim, Northern Ireland." },
-            { "label": "Setting", "value": "Laboratory arenas (8 cm diameter), 12 ± 2 °C, 12 L:12 D, predators starved 24 h." },
-            { "label": "Critical condition", "value": "Single-prey vs. multi-prey context — the outcome flips between the two experiments." },
-            { "label": "Field pattern", "value": "C. pseudogracilis is known to invade species-rich freshwater habitats despite native amphipod predators." }
+            { "label": "Pelagic vs. sessile context", "value": "Free-floating phytoplankton lack spatial rooting complementarity (unlike terrestrial or rooted aquatic plants), magnifying top-down grazing." },
+            { "label": "Invader 1", "value": "Cylindrospermopsis raciborskii — invasive filamentous cyanobacterium (slow growth, strong nutrient competitor, less edible)." },
+            { "label": "Invader 2", "value": "Cryptomonas sp. — fast-growing, edible flagellate (poor nutrient competitor), chosen for trait complementarity." },
+            { "label": "Key resident traits", "value": "Ankistrodesmus gracilis forms inedible colonies that starve/extinct the herbivore; Chlamydomonas reinhardtii competes with Cryptomonas." }
           ],
-          "sourceIds": ["cut-c1", "cut-h2"]
+          "sourceIds": ["spe-c1", "spe-c2", "spe-c3"]
         },
         "E": {
-          "headline": "Contradicts in realistic context: similar type II FRs alone, but strong preference for native prey when combined (χ² = 59.29, p < 0.001) → resistance ‘futile’.",
+          "headline": "Undecided: richness S had no effect (P = 0.89 & 0.18); herbivory + resident traits explained invasion — repelling C. raciborskii while facilitating Cryptomonas.",
           "details": [
-            { "label": "Experiment 1 (Fig. 1)", "value": "Type II FRs for both prey (first-order terms −0.07 native, −0.05 invasive, p < 0.001); 95 % CIs overlap — the invader is eaten as readily as the native when alone." },
-            { "label": "Experiment 2 (Fig. 2)", "value": "Disproportionately more native mayflies eaten at all proportions; no switching." },
-            { "label": "Statistics", "value": "Preference χ² = 59.29 (df 1); proportion χ² = 64.50 (df 6); prey × proportion χ² = 20.20 (df 6, p = 0.003)." },
-            { "label": "Authors' conclusion", "value": "Invader populations ‘may be alleviated of resistance’ by predators that prefer native prey." },
-            { "label": "Verdict", "value": "Conditional / contradicting: apparent resistance disappears when native prey co-occur." }
+            { "label": "Species richness S (day 14)", "value": "No effect on either invader: Cryptomonas t = 0.14, P = 0.89, r² < 0.01; C. raciborskii t = 1.36, P = 0.18, r² = 0.06." },
+            { "label": "Shannon H' & multiple reg.", "value": "C. raciborskii unrelated to H' (P = 0.39, r² = 0.03). For Cryptomonas, H' dropped from r² = 0.20 (positive!) to 0.06 once herbivory (0.31) & C. reinhardtii (0.31) entered (Table 2)." },
+            { "label": "Productivity & herbivory", "value": "Unimodal invasibility along nutrients (C. raciborskii peak 40 µg P L⁻¹, r² = 0.66; Cryptomonas peak 80–160 µg P L⁻¹, r² = 0.54; Table 2, Fig. 2b)." },
+            { "label": "Verdict (Hi-K Row 144)", "value": "Undecided — taxonomic diversity per se failed to resist invasion, yet biotic herbivory & specific resident traits strongly controlled outcomes." }
           ],
-          "sourceIds": ["cut-e1", "cut-e2", "cut-e3"]
+          "sourceIds": ["spe-e1", "spe-e2", "spe-e3", "spe-e4"]
         }
       },
       "sources": [
         {
-          "id": "cut-h1", "kind": "text", "label": "Introduction ¶2", "section": "Introduction",
-          "quote": "This is critical, as patterns of prey switching and prey preferences by predators have implications for the stability of prey populations and hence the degree of biotic resistance that community members exert on invasive species. … the latter scenarios could help predict if an invasive species would encounter high biotic resistance, and hence fail, or low biotic resistance, and hence invade successfully.",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6124139/"
+          "id": "spe-h1", "kind": "figure", "label": "Intro & Fig. 1", "section": "Introduction & Figure 1 (p. 998)",
+          "quote": "At a local scale, high diversity may reduce invasibility because occurrences of highly competitive resident species are more likely (sampling/selection effect) or because of an enhanced resource use complementarity of the resident community … Therefore, we investigated how herbivory influences the hypothesized relationships between productivity or diversity and invasibility.",
+          "url": "https://doi.org/10.1007/s00442-010-1594-4"
         },
         {
-          "id": "cut-h2", "kind": "text", "label": "Introduction ¶3", "section": "Introduction",
-          "quote": "In this study, a common field pattern is examined, where an invasive amphipod, Crangonyx pseudogracilis, invades species-rich freshwater habitats, but faces predation by resident native amphipods [9,10]. A pattern of invasion success is theoretically likely, and hence predictable, if the invader suffers low biotic resistance from the native predator due to lack of prey switching and high preference for native prey, thus facilitating the invader.",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6124139/"
+          "id": "spe-h2", "kind": "text", "label": "Introduction p. 998", "section": "Introduction (p. 998)",
+          "quote": "Individual factors such as productivity, herbivory, and diversity do not only directly influence invasibility but potentially interact with each other, e.g., productivity may enhance herbivore abundance (Fig. 1). … In the present study, we examined the influence of nutrient supply, diversity, and herbivory on the invasibility of phytoplankton communities by introducing two invaders with functionally different traits (Fig. 1).",
+          "url": "https://doi.org/10.1007/s00442-010-1594-4"
         },
         {
-          "id": "cut-o1", "kind": "text", "label": "Methods ¶2", "section": "Material and methods",
-          "quote": "In Experiment 1, for the two prey species separately, five prey densities (2, 4, 8, 16 and 32; n = 3 replicates per density) were introduced … In Experiment 2, the two prey species combined were presented to individual predators for 3 h at seven prey species ratios (2 : 28, 4 : 26, 8 : 22, 15 : 15, 22 : 8, 26 : 4, 28 : 2; n = 6 replicates per ratio).",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6124139/"
+          "id": "spe-o1", "kind": "table", "label": "Methods & Table 1", "section": "Materials and Methods & Table 1 (p. 999–1000)",
+          "quote": "Using aquatic microcosms, we performed two separate experiments in the presence of a generalist herbivore: (1) we manipulated productivity using different nutrient levels at high algal diversity (“Productivity experiment”), and (2) we altered diversity using different numbers and compositions of resident phytoplankton species at a constant nutrient level (“Diversity experiment”). … We generated three levels of initial species richness by selecting ten times randomly 3, 4, or 6 of the 10 phytoplankton species from the resident species pool (Table 1).",
+          "url": "https://doi.org/10.1007/s00442-010-1594-4"
         },
         {
-          "id": "cut-o2", "kind": "text", "label": "Methods ¶3", "section": "Material and methods",
-          "quote": "In Experiment 1, logistic regression was used to infer FR forms, whereby a type II response is indicated by a significantly negative first-order term. … In Experiment 2, Chesson's selectivity index [15,16] assuming prey replacement was used to determine preferences between prey across the varying prey proportions … In the two prey systems, values of 0.5 are indicative of no selectivity.",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6124139/"
+          "id": "spe-o2", "kind": "text", "label": "Eqs 1–2 (p. 1001)", "section": "Materials and Methods — Invasibility (p. 1001)",
+          "quote": "We quantify invasibility of communities as the rate of population change of invasive species by calculating log2 of the ratio between final and initial invader biomass during the invasion period (day 14 until day 36) separately for both invaders (i = C. raciborskii, Cryptomonas sp.): invasibility_i = log2(invader biomass at day 36 / invader biomass at day 14).",
+          "url": "https://doi.org/10.1007/s00442-010-1594-4"
         },
         {
-          "id": "cut-c1", "kind": "text", "label": "Methods ¶1", "section": "Material and methods",
-          "quote": "Each species was transported to the Queen's University Belfast laboratory in source water and maintained separately in continuously aerated source water with stream flora and fauna supplied ad libitum at 12°C (±2°C) and a 12 L : 12 D regime.",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6124139/"
+          "id": "spe-o3", "kind": "text", "label": "Methods: Productivity", "section": "Materials and Methods — Productivity experiment (p. 1000)",
+          "quote": "The nutrient ratios, N:P = 16 and Si:P = 30, were kept constant at all levels and the concentration was increased on an exponential scale ranging from 10 to 640 µg P l−1 representing the natural range from oligotrophic to hypertrophic lakes. Three replicates were run for each nutrient level using all 10 species from the species pool.",
+          "url": "https://doi.org/10.1007/s00442-010-1594-4"
         },
         {
-          "id": "cut-e1", "kind": "figure", "label": "Fig. 1", "section": "Results — Experiment 1 / Figure 1",
-          "quote": "In Experiment 1, destabilizing type II FRs were detected for predation on each prey species (B. rhodani, first-order term = −0.07, p < 0.001; C. pseudogracilis, first-order term = −0.05, p < 0.001). … confidence intervals overlapped across all prey densities, and thus, similarities for prey in attack rate and handling time parameters can be deduced (figure 1).",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6124139/"
+          "id": "spe-c1", "kind": "text", "label": "Methods: Invaders", "section": "Materials and Methods — Invasive species and their traits (p. 1000)",
+          "quote": "C. raciborskii is an invasive cyanobacterium in temperate regions of Europe originating from tropical areas … characterized by moderate growth rates … as well as by strong competitive ability for phosphorus and nitrogen. In contrast, species of the genus Cryptomonas are fast-growing flagellates … that are edible for most herbivorous zooplankton species and relatively poor competitors for nutrients.",
+          "url": "https://doi.org/10.1007/s00442-010-1594-4"
         },
         {
-          "id": "cut-e2", "kind": "figure", "label": "Fig. 2", "section": "Results — Experiment 2 / Figure 2",
-          "quote": "In Experiment 2, however, significantly disproportionately more B. rhodani were consumed by G. d. celticus at all prey proportions, indicating a lack of switching between prey and consistent preferential predation of the native B. rhodani over the invasive C. pseudogracilis (figure 2). Chesson's indices indicated a significant preference for B. rhodani over C. pseudogracilis overall (χ2 = 59.29, d.f. = 1, p < 0.001).",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6124139/"
+          "id": "spe-c2", "kind": "text", "label": "Discussion p. 1007", "section": "Discussion — Effect of diversity on invasibility (p. 1007)",
+          "quote": "In the diversity experiment at constant nutrient supply, herbivory depended on the presence or absence of the resident species Ankistrodesmus gracilis. This species formed inedible colonies in the presence of the herbivore and probably caused its extinction. Both invaders responded strongly but in opposite ways to the intensity of herbivory mediated by the occurrence of A. gracilis.",
+          "url": "https://doi.org/10.1007/s00442-010-1594-4"
         },
         {
-          "id": "cut-e3", "kind": "text", "label": "Discussion ¶1", "section": "Discussion",
-          "quote": "The biotic resistance hypothesis posits that non-native species can be prevented from establishing and spreading … due to resident predators and competitors in the recipient area, with higher species richness conducive to higher resistance [20]. However, we demonstrate that C. pseudogracilis populations may be alleviated of resistance by predators which disproportionately consume higher levels of native prey across relative prey availabilities.",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6124139/"
+          "id": "spe-c3", "kind": "text", "label": "Discussion p. 1008", "section": "Discussion — Pelagic vs. substrate-bound systems (p. 1008)",
+          "quote": "This mechanism [resource use complementarity], based for instance on species-specific differences in spatial resource use, might be less important for phytoplankton communities … since phytoplankton species are free-floating organisms without distinct neighborhood interactions in contrast to substrate-bound plants with different rooting architectures and depths.",
+          "url": "https://doi.org/10.1007/s00442-010-1594-4"
         },
         {
-          "id": "cut-d1", "kind": "data", "label": "Supp. data", "section": "Supplementary material — rsos180339supp1.csv / supp2.csv",
-          "quote": "Supplementary Material: Functional response data; Prey switching data (raw replicate counts used to draw the charts in this app).",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6124139/"
+          "id": "spe-e1", "kind": "text", "label": "Results p. 1004 & Fig. 5", "section": "Results — Diversity experiment (p. 1004)",
+          "quote": "In the diversity experiment with herbivory, the invasibility of resident communities was independent of species richness at the day of invasion for both invaders (linear regression: Cryptomonas sp., t = 0.14, df = 28, P = 0.89, r2 < 0.01; C. raciborskii, t = 1.36, df = 28, P = 0.18, r2 = 0.06) and independent of species diversity (H') in the case of the invader C. raciborskii (Fig. 5a; t = 0.87, df = 28, P = 0.39, r2 = 0.03).",
+          "url": "https://doi.org/10.1007/s00442-010-1594-4"
+        },
+        {
+          "id": "spe-e2", "kind": "table", "label": "Table 2 (p. 1002)", "section": "Results — Table 2 (p. 1002 & p. 1004)",
+          "quote": "A multiple regression analysis of the invasion success of Cryptomonas sp. including mean herbivore density, the relative contribution of the resident species C. reinhardtii to the community, and species diversity (H') at day 14 explained 68% of the overall variance (Table 2). … If herbivore density and the relative contribution of C. reinhardtii … are included in the model, the explained variance by species diversity (H') was reduced to 6% compared to 20%.",
+          "url": "https://doi.org/10.1007/s00442-010-1594-4"
+        },
+        {
+          "id": "spe-e3", "kind": "figure", "label": "Figs 2, 4 & 7", "section": "Results — Productivity & Diversity (p. 1001–1006)",
+          "quote": "For both introduced species, the invasibility of phytoplankton communities showed a unimodal pattern with respect to nutrient supply (Fig. 2b; Table 2) and mean herbivore density (Table 2). The maximum invasion success of Cylindrospermopsis raciborskii was at a lower nutrient level (40 µg P l−1, i.e., at low intensity of herbivory) than for Cryptomonas sp. (between 80 and 160 µg P l−1, i.e., at intermediate intensity of herbivory).",
+          "url": "https://doi.org/10.1007/s00442-010-1594-4"
+        },
+        {
+          "id": "spe-e4", "kind": "text", "label": "Conclusions p. 1008", "section": "Conclusions (p. 1008–1009)",
+          "quote": "The community composition in our diversity experiment strongly affected the intensity of herbivory which determined community invasibility, whereas species richness or species diversity per se had a negligible impact on invasibility. … Thus, herbivory may repel successful invasions especially in their initial phase even at high resource availability.",
+          "url": "https://doi.org/10.1007/s00442-010-1594-4"
         }
       ]
     }
@@ -417,51 +426,83 @@
       ],
       "sourceIds": { "correlations": "lep-e1", "partitioning": "lep-e2", "levels": "lep-d1" }
     },
-    "petruzzella2018": {
-      "colonization": [
-        { "treatment": "Bare sediment", "colonized": 4, "total": 6 },
-        { "treatment": "Native plants present", "colonized": 5, "total": 66 }
+    "gu2014": {
+      "sites": [
+        { "site": "Meihua", "river": "Meihuajiang (Jianjiang basin)", "speciesRichness": 25, "totalCatchKg": 51.5, "tilapiaCatchKg": 28.93, "weightRatio": 0.5617, "lnWeightRatio": -0.577 },
+        { "site": "Huazhou", "river": "Jianjiang River", "speciesRichness": 32, "totalCatchKg": 40.5, "tilapiaCatchKg": 8.26, "weightRatio": 0.204, "lnWeightRatio": -1.59 },
+        { "site": "Shaoguan", "river": "Beijiang (Pearl River)", "speciesRichness": 48, "totalCatchKg": 72.48, "tilapiaCatchKg": 2.21, "weightRatio": 0.0305, "lnWeightRatio": -3.49 },
+        { "site": "Huizhou", "river": "Dongjiang (Pearl River)", "speciesRichness": 51, "totalCatchKg": 192.77, "tilapiaCatchKg": 4.68, "weightRatio": 0.0243, "lnWeightRatio": -3.718 },
+        { "site": "Zhaoqing", "river": "Xijiang (Pearl River)", "speciesRichness": 59, "totalCatchKg": 325.93, "tilapiaCatchKg": 4.08, "weightRatio": 0.0125, "lnWeightRatio": -4.381 }
       ],
-      "monocultures": [
-        { "metric": "Shoot DW", "unit": "g", "treatment": "Bare sediment", "group": "Bare", "mean": 1.71, "sd": 0.25, "t": null, "p": "—", "significant": false },
-        { "metric": "Shoot DW", "unit": "g", "treatment": "M. spicatum", "group": "Rooted", "mean": 0.91, "sd": 0.21, "t": -6.65, "p": "<0.001", "significant": true },
-        { "metric": "Shoot DW", "unit": "g", "treatment": "P. perfoliatus", "group": "Rooted", "mean": 1.0, "sd": 0.16, "t": -5.93, "p": "<0.001", "significant": true },
-        { "metric": "Shoot DW", "unit": "g", "treatment": "C. demersum", "group": "Non-rooted", "mean": 1.42, "sd": 0.18, "t": -2.38, "p": "0.026", "significant": true },
-        { "metric": "Shoot DW", "unit": "g", "treatment": "U. vulgaris", "group": "Non-rooted", "mean": 1.44, "sd": 0.28, "t": -2.25, "p": "0.035", "significant": true },
-        { "metric": "Root DW", "unit": "g (as printed in Table 2; ln-transformed for analysis)", "treatment": "Bare sediment", "group": "Bare", "mean": 59.42, "sd": 77.3, "t": null, "p": "—", "significant": false },
-        { "metric": "Root DW", "unit": "g (as printed in Table 2; ln-transformed for analysis)", "treatment": "M. spicatum", "group": "Rooted", "mean": 0.05, "sd": 0.1, "t": -3.64, "p": "0.001", "significant": true },
-        { "metric": "Root DW", "unit": "g (as printed in Table 2; ln-transformed for analysis)", "treatment": "P. perfoliatus", "group": "Rooted", "mean": 3.37, "sd": 2.5, "t": -3.04, "p": "0.006", "significant": true },
-        { "metric": "Root DW", "unit": "g (as printed in Table 2; ln-transformed for analysis)", "treatment": "C. demersum", "group": "Non-rooted", "mean": 14.37, "sd": 10.2, "t": -1.72, "p": "0.100", "significant": false },
-        { "metric": "Root DW", "unit": "g (as printed in Table 2; ln-transformed for analysis)", "treatment": "U. vulgaris", "group": "Non-rooted", "mean": 87.57, "sd": 118.4, "t": -0.03, "p": "0.968", "significant": false },
-        { "metric": "Root:shoot", "unit": "ratio", "treatment": "Bare sediment", "group": "Bare", "mean": 0.033, "sd": 0.039, "t": null, "p": "—", "significant": false },
-        { "metric": "Root:shoot", "unit": "ratio", "treatment": "M. spicatum", "group": "Rooted", "mean": 0, "sd": 0, "t": -3.08, "p": "0.005", "significant": true },
-        { "metric": "Root:shoot", "unit": "ratio", "treatment": "P. perfoliatus", "group": "Rooted", "mean": 0.003, "sd": 0.002, "t": -2.38, "p": "0.026", "significant": true },
-        { "metric": "Root:shoot", "unit": "ratio", "treatment": "C. demersum", "group": "Non-rooted", "mean": 0.011, "sd": 0.01, "t": -1.35, "p": "0.189", "significant": false },
-        { "metric": "Root:shoot", "unit": "ratio", "treatment": "U. vulgaris", "group": "Non-rooted", "mean": 0.058, "sd": 0.071, "t": 0.33, "p": "0.741", "significant": false },
-        { "metric": "RGR", "unit": "g g⁻¹ DW day⁻¹", "treatment": "Bare sediment", "group": "Bare", "mean": 0.026, "sd": 0.003, "t": null, "p": "—", "significant": false },
-        { "metric": "RGR", "unit": "g g⁻¹ DW day⁻¹", "treatment": "M. spicatum", "group": "Rooted", "mean": 0.014, "sd": 0.004, "t": -6.81, "p": "<0.001", "significant": true },
-        { "metric": "RGR", "unit": "g g⁻¹ DW day⁻¹", "treatment": "P. perfoliatus", "group": "Rooted", "mean": 0.016, "sd": 0.003, "t": -5.77, "p": "<0.001", "significant": true },
-        { "metric": "RGR", "unit": "g g⁻¹ DW day⁻¹", "treatment": "C. demersum", "group": "Non-rooted", "mean": 0.022, "sd": 0.002, "t": -2.08, "p": "0.050", "significant": false },
-        { "metric": "RGR", "unit": "g g⁻¹ DW day⁻¹", "treatment": "U. vulgaris", "group": "Non-rooted", "mean": 0.023, "sd": 0.004, "t": -1.6, "p": "0.123", "significant": false }
+      "siteNote": "Mean catch weights come verbatim from Results > Experiment 1 (p. 07p5, Fig. 2). Note: p. 07p6 lists the five site richness counts in reverse order ('59, 51, 48, 32 and 25'), whereas matching ln(W_tilapia/W_all) against Figure 3 confirms Meihua = 25 (ln R = −0.58) through Zhaoqing = 59 (ln R = −4.38).",
+      "fieldRegressions": [
+        { "label": "5 river sites · ln(weight ratio) vs. richness (Fig. 3)", "f": 254.8, "p": "0.001", "r2": 0.988, "sourceId": "gu-e1" },
+        { "label": "All 16 surveys · ln(weight ratio) vs. richness (Fig. 4)", "f": 55.14, "p": "<0.001", "r2": 0.798, "sourceId": "gu-e2" },
+        { "label": "All 16 surveys · total tilapia weight vs. richness (Fig. 5)", "f": 11.83, "p": "0.004", "r2": 0.458, "sourceId": "gu-e2" }
       ],
-      "overyielding": { "percent": 29.2, "rootedMonoBiomass": "3.54 ± 0.43 g (n = 12)", "nonRootedMonoBiomass": "0.48 ± 0.52 g (n = 12)" },
-      "sourceIds": { "colonization": "pet-e1", "monocultures": "pet-e2", "overyielding": "pet-e3" }
+      "mesocosmGrowth": [
+        { "speciesRichness": 1, "nativeSpecies": 0, "composition": "Nile tilapia only", "meanGrowth": 1.98, "sd": 0.11 },
+        { "speciesRichness": 2, "nativeSpecies": 1, "composition": "Tilapia + 1 native carp (3 pairs)", "meanGrowth": 1.02, "sd": 0.27 },
+        { "speciesRichness": 3, "nativeSpecies": 2, "composition": "Tilapia + mud + crucian carp", "meanGrowth": 0.89, "sd": 0.19 },
+        { "speciesRichness": 4, "nativeSpecies": 3, "composition": "Tilapia + mud + crucian + grass carp", "meanGrowth": 0.64, "sd": 0.09 },
+        { "speciesRichness": 5, "nativeSpecies": 4, "composition": "Tilapia + all 4 native carps", "meanGrowth": 0.38, "sd": 0.05 }
+      ],
+      "mesocosmStats": {
+        "anova": "One-way ANOVA: F(4, 16) = 25.56, P < 0.001",
+        "regression": "Linear regression: F = 39.02, P < 0.001, R² = 0.673"
+      },
+      "sourceIds": { "sites": "gu-e1", "surveys": "gu-e2", "mesocosm": "gu-e3" }
     },
-    "cuthbert2018": {
-      "frParameters": [
-        { "prey": "Baetis rhodani", "status": "native", "firstOrderTerm": -0.07, "p": "<0.001" },
-        { "prey": "Crangonyx pseudogracilis", "status": "invasive", "firstOrderTerm": -0.05, "p": "<0.001" }
+    "sperfeld2010": {
+      "diversityNullTests": [
+        { "invader": "Cryptomonas sp.", "predictor": "Species richness (S) at day 14", "t": 0.14, "df": 28, "p": "0.89", "r2": 0.005, "direction": "None (r² < 0.01)" },
+        { "invader": "C. raciborskii", "predictor": "Species richness (S) at day 14", "t": 1.36, "df": 28, "p": "0.18", "r2": 0.06, "direction": "None (NS)" },
+        { "invader": "C. raciborskii", "predictor": "Shannon diversity (H') at day 14", "t": 0.87, "df": 28, "p": "0.39", "r2": 0.03, "direction": "None (NS)" },
+        { "invader": "Cryptomonas sp.", "predictor": "Shannon diversity (H') alone", "t": 2.7, "df": 28, "p": "0.013", "r2": 0.2, "direction": "Weak positive (+13.3 ± 5.0)" }
       ],
-      "frPoints": [],
-      "switching": [],
-      "stats": [
-        { "label": "Preference (prey)", "value": "χ² = 59.29, df = 1, p < 0.001" },
-        { "label": "Proportion supplied", "value": "χ² = 64.50, df = 6, p < 0.001" },
-        { "label": "Prey × proportion", "value": "χ² = 20.20, df = 6, p = 0.003" },
-        { "label": "Control survival", "value": "100 % in both experiments" }
+      "cryptomonasVariance": [
+        { "factor": "Log₁₀ (mean herbivore density)", "soloR2": 0.31, "multipleR2": 0.31, "p": "<0.001", "sign": "+" },
+        { "factor": "Resident C. reinhardtii share (day 14)", "multipleR2": 0.31, "p": "<0.001", "sign": "−" },
+        { "factor": "Species diversity (H') at day 14", "soloR2": 0.2, "multipleR2": 0.06, "p": "0.035", "sign": "+" }
       ],
-      "dataOrigin": "frPoints and switching are filled at build time from the authors' supplementary CSV files (src/data/supplementary_summary.json).",
-      "sourceIds": { "fr": "cut-e1", "switching": "cut-e2", "stats": "cut-e2" }
+      "regressions": [
+        { "experiment": "Productivity", "model": "Linear", "dependent": "Log₁₀ (mean herbivore density)", "independent": "Log₂ (nutrient concentration)", "coeff": "0.59 ± 0.04", "t": 15.6, "p": "<0.001", "df": 19, "r2": 0.93 },
+        { "experiment": "Productivity", "model": "Quadratic", "dependent": "Invasibility C. raciborskii", "independent": "Log₂ (nutrient concentration)", "coeff": "−0.55 ± 0.15", "t": -3.7, "p": "0.002", "df": 18, "r2": 0.66 },
+        { "experiment": "Productivity", "model": "Quadratic", "dependent": "Invasibility C. raciborskii", "independent": "Log₁₀ (mean herbivore density)", "coeff": "−1.30 ± 0.50", "t": -2.6, "p": "0.017", "df": 18, "r2": 0.7 },
+        { "experiment": "Productivity", "model": "Quadratic", "dependent": "Invasibility Cryptomonas", "independent": "Log₂ (nutrient concentration)", "coeff": "−0.59 ± 0.13", "t": -4.6, "p": "<0.001", "df": 18, "r2": 0.54 },
+        { "experiment": "Productivity", "model": "Quadratic", "dependent": "Invasibility Cryptomonas", "independent": "Log₁₀ (mean herbivore density)", "coeff": "−1.81 ± 0.52", "t": -3.5, "p": "0.003", "df": 18, "r2": 0.4 },
+        { "experiment": "Productivity", "model": "Linear", "dependent": "Species richness (S) day 14", "independent": "Log₂ (nutrient concentration)", "coeff": "−0.56 ± 0.09", "t": -6.1, "p": "<0.001", "df": 19, "r2": 0.66 },
+        { "experiment": "Productivity", "model": "Linear", "dependent": "Species richness (S) day 36", "independent": "Log₂ (nutrient concentration)", "coeff": "−0.89 ± 0.07", "t": -12.0, "p": "<0.001", "df": 19, "r2": 0.88 },
+        { "experiment": "Productivity", "model": "Linear", "dependent": "Species diversity (H') day 36", "independent": "Log₂ (nutrient concentration)", "coeff": "−0.06 ± 0.02", "t": -4.0, "p": "<0.001", "df": 19, "r2": 0.46 },
+        { "experiment": "Diversity", "model": "Linear", "dependent": "Invasibility Cryptomonas", "independent": "Species diversity (H') day 14", "coeff": "13.3 ± 5.0", "t": 2.7, "p": "0.013", "df": 28, "r2": 0.2 },
+        { "experiment": "Diversity", "model": "Linear", "dependent": "Invasibility Cryptomonas", "independent": "Log₁₀ (mean herbivore density)", "coeff": "3.4 ± 1.0", "t": 3.6, "p": "0.001", "df": 28, "r2": 0.31 },
+        { "experiment": "Diversity", "model": "Multiple linear", "dependent": "Invasibility Cryptomonas", "independent": "Log₁₀ (mean herbivore density)", "coeff": "4.1 ± 0.7", "t": 5.8, "p": "<0.001", "df": 26, "r2": 0.31 },
+        { "experiment": "Diversity", "model": "Multiple linear", "dependent": "Invasibility Cryptomonas", "independent": "p_C. reinhardtii day 14", "coeff": "−5.6 ± 1.3", "t": -4.2, "p": "<0.001", "df": 26, "r2": 0.31 },
+        { "experiment": "Diversity", "model": "Multiple linear", "dependent": "Invasibility Cryptomonas", "independent": "Species diversity (H') day 14", "coeff": "7.6 ± 3.4", "t": 2.2, "p": "0.035", "df": 26, "r2": 0.06 }
+      ],
+      "invaderRegimes": [
+        {
+          "invader": "Cylindrospermopsis raciborskii",
+          "traits": "Filamentous cyanobacterium · moderate growth (0.41–0.45 d⁻¹) · strong nutrient competitor · less edible",
+          "peakNutrient": "40 µg P L⁻¹ (low herbivory)",
+          "withoutHerbivory": "Always invaded strongly (mean invasibility ≈ +4.1 to +4.8)",
+          "lowHerbivoryAg": "Always reached high biomass (when A. gracilis starved rotifers)",
+          "highHerbivory": "Never detected (extinct / repelled by intense grazing)",
+          "richnessEffect": "None (t = 1.36, P = 0.18, r² = 0.06)",
+          "shannonEffect": "None (t = 0.87, P = 0.39, r² = 0.03)"
+        },
+        {
+          "invader": "Cryptomonas sp.",
+          "traits": "Fast-growing flagellate (0.50–0.77 d⁻¹) · poor nutrient competitor · highly edible",
+          "peakNutrient": "80–160 µg P L⁻¹ (intermediate herbivory)",
+          "withoutHerbivory": "Consistently went extinct (outcompeted for nutrients)",
+          "lowHerbivoryAg": "Mostly failed to establish (strong nutrient competition)",
+          "highHerbivory": "Invaded positively (unless suppressed by resident C. reinhardtii)",
+          "richnessEffect": "None (t = 0.14, P = 0.89, r² < 0.01)",
+          "shannonEffect": "Weak positive (r² = 0.20 alone → 0.06 with herbivory & C. reinhardtii)"
+        }
+      ],
+      "sourceIds": { "productivity": "spe-e3", "diversity": "spe-e2", "regimes": "spe-e4" }
     }
   }
 }

@@ -14,7 +14,7 @@ function triggerDownload(filename: string, content: string, mime: string) {
 
 function buildHoceCsv(): string {
   const esc = (v: string) => `"${v.replace(/"/g, '""')}"`;
-  const header = ['study_id', 'short_name', 'year', 'doi', 'verdict', 'meaning_family', 'pillar', 'headline', 'details', 'sources'];
+  const header = ['study_id', 'hik_row', 'short_name', 'year', 'doi', 'verdict', 'meaning_family', 'pillar', 'headline', 'details', 'sources'];
   const rows = [header.join(',')];
   for (const s of studies) {
     for (const p of PILLARS) {
@@ -26,7 +26,19 @@ function buildHoceCsv(): string {
         .map((x) => `${x!.label} (${x!.section})`)
         .join('; ');
       rows.push(
-        [s.id, s.shortName, String(s.year), s.doi, s.verdict, s.meaningLabel, `${p.id} - ${p.name}`, entry.headline, details, srcs]
+        [
+          s.id,
+          String(s.hiKnowledge.excelRow),
+          s.shortName,
+          String(s.year),
+          s.doi,
+          s.verdict,
+          s.meaningLabel,
+          `${p.id} - ${p.name}`,
+          entry.headline,
+          details,
+          srcs,
+        ]
           .map(esc)
           .join(','),
       );
@@ -39,7 +51,8 @@ export function MethodologyView() {
   return (
     <div className="space-y-8">
       <SectionHeader eyebrow="Reproducibility & references" title="Methodology, extracted data & sources">
-        Every claim, number, and quote in this application is extracted directly from open-access full texts and archived Hi Knowledge source files.
+        Every claim, statistical result, and quote is extracted verbatim from the three selected freshwater publications in{' '}
+        <code className="whitespace-nowrap font-mono text-xs">Hi-K_Biotic_resistance.xlsx</code> (Rows #71, #95, and #144).
       </SectionHeader>
 
       <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
@@ -47,16 +60,16 @@ export function MethodologyView() {
           <h3 className="font-serif text-xl font-semibold text-river-900">Extraction & comparison protocol</h3>
           <ol className="list-decimal space-y-3 pl-5">
             <li>
-              <strong className="text-slate-900">Hypothesis selection:</strong> Selected the <em>Biotic Resistance Hypothesis (BR)</em> from the Hi Knowledge Invasion Biology Hypothesis Network (<code className="font-mono text-xs">Biology_v1.json</code>) and parsed its expert-annotated workbook (<code className="font-mono text-xs">Hi-K_Biotic_resistance.xlsx</code>, n = 170 global tests, n = 20 freshwater tests) with a standalone Python script.
+              <strong className="text-slate-900">Hypothesis & workbook baseline:</strong> Selected the <em>Biotic Resistance Hypothesis (BR)</em> from the Hi Knowledge Invasion Biology Hypothesis Network (<code className="font-mono text-xs">Biology_v1.json</code>) and parsed its official Excel workbook (<code className="font-mono text-xs">Hi-K_Biotic_resistance.xlsx</code>, n = 170 global tests, n = 20 freshwater tests) with a standalone Python script.
             </li>
             <li>
-              <strong className="text-slate-900">Publication selection:</strong> Selected three 100% open-access freshwater studies spanning distinct taxa, spatial scales, designs, and evidence verdicts: Leprieur et al. (2008, directly row 95 of the workbook), Petruzzella et al. (2018), and Cuthbert et al. (2018).
+              <strong className="text-slate-900">Strictly-from-workbook freshwater selection:</strong> Selected three pure freshwater rows spanning all three official Hi Knowledge verdicts: <strong>Row 95 — Leprieur et al. (2008)</strong> (<em>Questioned</em>, global river basins, fishes), <strong>Row 71 — Gu et al. (2014)</strong> (<em>Supported</em>, Pearl River & lab mesocosms, fishes), and <strong>Row 144 — Sperfeld et al. (2010)</strong> (<em>Undecided</em>, laboratory microcosms, phytoplankton & rotifer herbivore).
             </li>
             <li>
-              <strong className="text-slate-900">H–O–C–E extraction & traceability:</strong> Extracted verbatim full-text passages, table entries, and figure captions from PubMed Central JATS XML and PLOS printable PDFs, plus raw supplementary data files (<code className="font-mono text-xs">Dataset S1</code> for Leprieur 2008; <code className="font-mono text-xs">rsos180339supp1/2.csv</code> for Cuthbert 2018).
+              <strong className="text-slate-900">H–O–C–E extraction & traceability:</strong> Extracted verbatim passages, table values, and figure results from the full published PDFs (plus archived <code className="font-mono text-xs">Dataset S1</code> for Leprieur 2008) into <code className="font-mono text-xs">data/processed/hoce_studies.json</code>, verified by automated Vitest integrity tests.
             </li>
             <li>
-              <strong className="text-slate-900">Measurement vs. meaning decomposition:</strong> Separated operational differences (spatial grain, observational vs. manipulative control of propagule pressure, single-prey vs. multi-prey assay) from conceptual differences (diversity-driven resource competition vs. enemy-mediated predation).
+              <strong className="text-slate-900">Measurement vs. meaning decomposition:</strong> Distinguished measurement/scale shifts (Leprieur global basin richness vs. Gu local biomass & growth) from genuine conceptual shifts (pre-establishment richness vs. post-establishment biomass suppression vs. multi-trophic herbivory and functional traits in Sperfeld 2010).
             </li>
           </ol>
         </Card>
@@ -65,27 +78,29 @@ export function MethodologyView() {
           <div>
             <h3 className="font-serif text-xl font-semibold text-river-900">Export extracted materials</h3>
             <p className="mt-2 text-sm leading-relaxed text-slate-600">
-              Download the structured H–O–C–E extraction (including verbatim source quotes, DOIs, and transcribed table statistics) for independent inspection.
+              Download the complete structured H–O–C–E extraction (including Hi-K row IDs, verbatim quotes, DOIs, and transcribed table
+              statistics) for independent review.
             </p>
             <div className="mt-5 flex flex-col gap-2.5">
               <button
                 type="button"
                 onClick={() => triggerDownload('hoce_biotic_resistance_studies.json', JSON.stringify(dataset, null, 2), 'application/json')}
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-river-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-river-900 cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-river-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-river-900 cursor-pointer"
               >
                 <FileJson className="h-4 w-4" /> Download structured JSON <Download className="h-4 w-4" />
               </button>
               <button
                 type="button"
                 onClick={() => triggerDownload('hoce_biotic_resistance_matrix.csv', buildHoceCsv(), 'text/csv;charset=utf-8')}
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-river-700 hover:bg-river-50 cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-river-700 transition hover:bg-river-50 cursor-pointer"
               >
                 <FileSpreadsheet className="h-4 w-4" /> Download H–O–C–E matrix (CSV) <Download className="h-4 w-4" />
               </button>
             </div>
           </div>
           <p className="mt-5 border-t border-slate-100 pt-3 text-xs text-slate-500">
-            Raw archived workbooks, supplementary datasets, and Python processing scripts are also committed under <code className="font-mono">data/</code> in the repository.
+            Archived Hi Knowledge workbooks, Leprieur Dataset S1, and Python processing scripts live in <code className="font-mono">data/</code>.
+            Subscription PDFs are not redistributed in the repository; only short verbatim scholarly quotes and transcribed table values are stored.
           </p>
         </Card>
       </div>
@@ -100,15 +115,20 @@ export function MethodologyView() {
               </span>
               <div>
                 <p>
-                  <strong>{s.authors}</strong> ({s.year}). {s.title}. <em>{s.journal}</em>.
+                  <strong>{s.authors}</strong> ({s.year}). {s.title}. <em>{s.journal}</em>.{' '}
+                  <span className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] text-slate-600">
+                    Hi-K Row #{s.hiKnowledge.excelRow} · {s.verdict}
+                  </span>
                 </p>
                 <div className="mt-1 flex flex-wrap gap-3 font-mono text-xs">
                   <a href={s.doiUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-river-700 hover:underline">
                     https://doi.org/{s.doi} <ExternalLink className="h-3 w-3" />
                   </a>
-                  <a href={s.pmcUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-river-700 hover:underline">
-                    {s.pmcid} <ExternalLink className="h-3 w-3" />
-                  </a>
+                  {s.fullTextUrl && (
+                    <a href={s.fullTextUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-river-700 hover:underline">
+                      {s.fullTextLabel ?? 'Full text'} <ExternalLink className="h-3 w-3" />
+                    </a>
+                  )}
                 </div>
               </div>
             </li>

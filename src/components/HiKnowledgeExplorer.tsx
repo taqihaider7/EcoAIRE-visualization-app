@@ -8,8 +8,14 @@ type Scope = 'freshwater' | 'all';
 
 const VERDICT_COLORS: Record<string, string> = {
   Supported: '#047857',
-  Undecided: '#64748b',
+  Undecided: '#d97706',
   Questioned: '#be123c',
+};
+
+const FOCAL_ROWS: Record<number, { sourceId: string; bg: string; badge: string }> = {
+  71: { sourceId: 'gu-e3', bg: 'bg-emerald-50/70', badge: 'bg-emerald-100 text-emerald-800' },
+  95: { sourceId: 'lep-e1', bg: 'bg-rose-50/70', badge: 'bg-rose-100 text-rose-800' },
+  144: { sourceId: 'spe-e1', bg: 'bg-amber-50/70', badge: 'bg-amber-100 text-amber-800' },
 };
 
 const SHORT_LABEL: Record<string, string> = {
@@ -27,17 +33,15 @@ const SHORT_LABEL: Record<string, string> = {
   TEN: 'Tens rule',
 };
 
-// Clean non-overlapping coordinates (760 x 400): BR centered, its 6 direct neighbors on inner ring, other 5 on outer ring
+// Clean non-overlapping coordinates (760 x 405): BR centered, its 6 direct neighbors on inner ring, other 5 on outer ring
 const POS: Record<string, [number, number]> = {
   BR: [315, 200],
-  // 6 direct neighbors of BR
   ER: [185, 110],
   EICA: [345, 76],
   SDH: [468, 128],
   PH: [458, 272],
   ISH: [320, 326],
   DN: [162, 268],
-  // 5 outer hypotheses
   LS: [72, 184],
   DS: [616, 76],
   PP: [676, 176],
@@ -48,7 +52,6 @@ const POS: Record<string, [number, number]> = {
 function NetworkGraph({ activeId, onSelect }: { activeId: string; onSelect: (id: string) => void }) {
   const nodes = hik.network.nodes;
   const links = hik.network.links;
-
   const W = 760;
   const H = 405;
   const px = (id: string) => POS[id]?.[0] ?? 380;
@@ -193,11 +196,11 @@ export function HiKnowledgeExplorer() {
   const [scope, setScope] = useState<Scope>('freshwater');
   const [query, setQuery] = useState('');
   const [verdictFilter, setVerdictFilter] = useState<'All' | 'Supported' | 'Undecided' | 'Questioned'>('All');
+  const [focalOnly, setFocalOnly] = useState(false);
 
   const activeNode = hik.network.nodes.find((n) => n.id === activeNodeId) ?? hik.network.nodes[0];
   const subset = scope === 'freshwater' ? hik.freshwater : hik.all;
 
-  // Compute Experimental vs. Observational stacked breakdown
   const designGroups = useMemo(() => {
     const map = new Map<string, { Supported: number; Undecided: number; Questioned: number; total: number }>();
     for (const row of subset.design_x_verdict) {
@@ -219,6 +222,7 @@ export function HiKnowledgeExplorer() {
   const filteredFreshwater = useMemo(() => {
     const q = query.trim().toLowerCase();
     return hik.freshwaterStudies.filter((s) => {
+      if (focalOnly && !(s.excelRow in FOCAL_ROWS)) return false;
       if (verdictFilter !== 'All' && s.verdict !== verdictFilter) return false;
       if (!q) return true;
       return (
@@ -229,20 +233,21 @@ export function HiKnowledgeExplorer() {
         s.taxa.some((t) => t.toLowerCase().includes(q))
       );
     });
-  }, [query, verdictFilter]);
+  }, [query, verdictFilter, focalOnly]);
 
   return (
     <div className="space-y-8">
       <SectionHeader eyebrow="Task 1 · Hi Knowledge Invasion Biology Network" title="Where Biotic Resistance sits in the network & Excel workbook">
-        Data reproduced directly from the archived Hi Knowledge files (<code className="whitespace-nowrap font-mono text-xs">Biology_v1.json</code> and{' '}
-        <code className="whitespace-nowrap font-mono text-xs">Hi-K_Biotic_resistance.xlsx</code>). Click any hypothesis node to inspect its official evidence split and workbook link.
+        Reproduced directly from the archived Hi Knowledge files (<code className="whitespace-nowrap font-mono text-xs">Biology_v1.json</code>{' '}
+        and <code className="whitespace-nowrap font-mono text-xs">Hi-K_Biotic_resistance.xlsx</code>). All three focal studies in this app are
+        rows inside the official freshwater subset below (<strong>#71, #95, #144</strong>).
       </SectionHeader>
 
       <div className="grid gap-5 lg:grid-cols-[1.6fr_1fr]">
         <Card className="p-5">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <h3 className="font-serif text-lg font-semibold text-river-900">12-hypothesis network (centered on BR)</h3>
-            <span className="text-xs text-slate-500">Node size scales with coded study count</span>
+            <span className="text-xs text-slate-500">Click any node to inspect evidence counts</span>
           </div>
           <NetworkGraph activeId={activeNodeId} onSelect={setActiveNodeId} />
         </Card>
@@ -254,7 +259,8 @@ export function HiKnowledgeExplorer() {
           <div>
             <h3 className="font-serif text-2xl font-semibold text-river-900">Design × verdict split in Hi-K_Biotic_resistance.xlsx</h3>
             <p className="text-sm text-slate-600">
-              Both globally and in freshwater, <strong>observational</strong> tests mostly question biotic resistance while <strong>experimental</strong> tests mostly support it.
+              Both globally and in freshwater, <strong>observational</strong> tests mostly question biotic resistance while{' '}
+              <strong>experimental</strong> tests mostly support it.
             </p>
           </div>
           <Segmented<Scope>
@@ -341,10 +347,15 @@ export function HiKnowledgeExplorer() {
           <div>
             <h3 className="font-serif text-2xl font-semibold text-river-900">All {hik.freshwater.n} freshwater rows in Hi-K_Biotic_resistance.xlsx</h3>
             <p className="text-sm text-slate-600">
-              Row 95 (<strong className="text-river-900">Leprieur et al. 2008</strong>) is highlighted as our focal workbook study; Petruzzella (2018) and Cuthbert (2018) extend this corpus post-2016.
+              All three focal studies are highlighted directly in the official workbook: <strong>#71 Gu et al. (2014)</strong>,{' '}
+              <strong>#95 Leprieur et al. (2008)</strong>, and <strong>#144 Sperfeld et al. (2010)</strong>.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
+            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700">
+              <input type="checkbox" className="accent-river-700" checked={focalOnly} onChange={(e) => setFocalOnly(e.target.checked)} />
+              Focal 3 only
+            </label>
             <label className="relative">
               <Search className="pointer-events-none absolute left-2.5 top-2 h-4 w-4 text-slate-400" aria-hidden />
               <input
@@ -382,19 +393,21 @@ export function HiKnowledgeExplorer() {
             </thead>
             <tbody>
               {filteredFreshwater.map((s) => {
-                const isFocal = s.excelRow === 95;
+                const focal = FOCAL_ROWS[s.excelRow];
                 return (
-                  <tr key={`${s.excelRow}-${s.susceptibilityMeasure}`} className={`border-b border-slate-100 align-top last:border-0 ${isFocal ? 'bg-rose-50/60' : ''}`}>
-                    <td className="px-3 py-2.5 font-mono text-xs text-slate-500">#{s.excelRow}</td>
+                  <tr key={`${s.excelRow}-${s.susceptibilityMeasure}`} className={`border-b border-slate-100 align-top last:border-0 ${focal ? focal.bg : ''}`}>
+                    <td className="px-3 py-2.5 font-mono text-xs font-semibold text-slate-500">#{s.excelRow}</td>
                     <td className="px-3 py-2.5">
                       <p className="font-medium text-slate-800">
                         {s.authors} ({s.year})
-                        {isFocal && <span className="ml-2 rounded bg-rose-100 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-rose-800">Focal study</span>}
+                        {focal && (
+                          <span className={`ml-2 rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold ${focal.badge}`}>Focal study</span>
+                        )}
                       </p>
                       <p className="mt-0.5 text-xs text-slate-600">{s.title}</p>
-                      {isFocal && (
+                      {focal && (
                         <div className="mt-1.5">
-                          <SourceBadge id="lep-e1" compact />
+                          <SourceBadge id={focal.sourceId} compact />
                         </div>
                       )}
                     </td>
@@ -406,7 +419,9 @@ export function HiKnowledgeExplorer() {
                     </td>
                     <td className="px-3 py-2.5 text-xs text-slate-600">
                       {s.design}
-                      <span className="block text-slate-400">{s.setting} · {s.habitat}</span>
+                      <span className="block text-slate-400">
+                        {s.setting} · {s.habitat}
+                      </span>
                     </td>
                   </tr>
                 );
@@ -414,7 +429,7 @@ export function HiKnowledgeExplorer() {
               {filteredFreshwater.length === 0 && (
                 <tr>
                   <td colSpan={5} className="px-4 py-8 text-center text-sm text-slate-500">
-                    No freshwater rows match “{query}”.
+                    No freshwater rows match the current filter.
                   </td>
                 </tr>
               )}
