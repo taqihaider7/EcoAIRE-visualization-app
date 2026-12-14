@@ -63,7 +63,7 @@ export const contrasts: Contrast[] = [
   {
     id: 'lep-vs-gu',
     title: 'Same taxon, different scale, metric & invasion stage',
-    pair: ['Leprieur et al. 2008 (Row 95)', 'Gu et al. 2014 (Row 71)'],
+    pair: ['Leprieur et al. 2008', 'Gu et al. 2014'],
     kind: 'both',
     verdictShift: 'Questioned → Supported',
     summary:
@@ -86,7 +86,7 @@ export const contrasts: Contrast[] = [
   {
     id: 'gu-vs-spe',
     title: 'Genuinely different meaning: taxonomic richness vs. trophic & trait resistance',
-    pair: ['Gu et al. 2014 (Row 71)', 'Sperfeld et al. 2010 (Row 144)'],
+    pair: ['Gu et al. 2014', 'Sperfeld et al. 2010'],
     kind: 'meaning',
     verdictShift: 'Supported → Undecided',
     summary:

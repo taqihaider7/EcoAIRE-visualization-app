@@ -74,9 +74,6 @@ export function SourceDrawer({
           <div className="flex flex-wrap items-center gap-2">
             <StudyDot color={study.color} />
             <span className="text-sm font-semibold text-slate-800">{study.shortName}</span>
-            <span className="rounded bg-river-50 px-1.5 py-0.5 font-mono text-[11px] font-medium text-river-700">
-              Hi-K Row #{study.hiKnowledge.excelRow}
-            </span>
             <VerdictPill verdict={study.verdict} />
           </div>
 
@@ -97,10 +94,8 @@ export function SourceDrawer({
             <dd className="font-mono text-[12.5px] text-slate-800">
               {source.section} · {source.label}
             </dd>
-            <dt className="text-slate-500">Hi-K Workbook</dt>
-            <dd className="text-slate-700">
-              Row #{study.hiKnowledge.excelRow} ({study.hiKnowledge.workbookVerdict})
-            </dd>
+            <dt className="text-slate-500">Hi-K Verdict</dt>
+            <dd className="text-slate-700">{study.hiKnowledge.workbookVerdict}</dd>
             <dt className="text-slate-500">Access</dt>
             <dd className="text-slate-700">{study.access}</dd>
           </dl>

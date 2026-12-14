@@ -88,7 +88,7 @@ export function App() {
             <p>
               <strong className="font-semibold text-river-900">LimnoLens</strong> · EcoAIRE (TIB) Ref. 44/2026
             </p>
-            <p>Hi Knowledge Biotic Resistance (Rows #95, #71, #144)</p>
+            <p>Hi Knowledge · Biotic Resistance (BR)</p>
           </div>
         </footer>
 

@@ -24,9 +24,7 @@ const KEY_LABELS = new Set([
   'Key contextual driver',
   'Pelagic vs. sessile context',
   'Key resident traits',
-  'Verdict (Hi-K Row 95)',
-  'Verdict (Hi-K Row 71)',
-  'Verdict (Hi-K Row 144)',
+  'Verdict',
 ]);
 
 export function HoceMatrix() {
@@ -70,7 +68,6 @@ export function HoceMatrix() {
                   {on && <Check className="h-2.5 w-2.5 text-white" strokeWidth={3} />}
                 </span>
                 <span>{s.shortName}</span>
-                <span className="font-mono text-[10px] text-slate-400">#{s.hiKnowledge.excelRow}</span>
               </button>
             );
           })}

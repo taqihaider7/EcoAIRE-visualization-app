@@ -232,7 +232,7 @@ export function HiKnowledgeExplorer() {
   return (
     <div className="space-y-8">
       <SectionHeader eyebrow="Hi Knowledge Network" title="Biotic Resistance in the official corpus">
-        Click any hypothesis node or inspect the 20 freshwater rows from{' '}
+        Click any hypothesis node or inspect the 20 freshwater studies from{' '}
         <code className="whitespace-nowrap font-mono text-xs">Hi-K_Biotic_resistance.xlsx</code>.
       </SectionHeader>
 
@@ -318,7 +318,7 @@ export function HiKnowledgeExplorer() {
 
       <section>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-          <h3 className="font-serif text-xl font-semibold text-river-900">Freshwater rows (n = {hik.freshwater.n})</h3>
+          <h3 className="font-serif text-xl font-semibold text-river-900">Freshwater studies (n = {hik.freshwater.n})</h3>
           <div className="flex flex-wrap items-center gap-2">
             <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700">
               <input type="checkbox" className="accent-river-700" checked={focalOnly} onChange={(e) => setFocalOnly(e.target.checked)} />
@@ -330,7 +330,7 @@ export function HiKnowledgeExplorer() {
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Filter rows..."
+                placeholder="Filter studies..."
                 className="rounded-lg border border-slate-300 bg-white py-1.5 pl-8 pr-3 text-sm text-slate-800 placeholder:text-slate-400"
               />
             </label>
@@ -352,7 +352,6 @@ export function HiKnowledgeExplorer() {
           <table className="w-full min-w-[760px] text-left text-sm">
             <thead>
               <tr className="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wider text-slate-500">
-                <th className="px-3 py-2.5 font-semibold">Row</th>
                 <th className="px-3 py-2.5 font-semibold">Study</th>
                 <th className="px-3 py-2.5 font-semibold">Verdict</th>
                 <th className="px-3 py-2.5 font-semibold">Measures</th>
@@ -364,7 +363,6 @@ export function HiKnowledgeExplorer() {
                 const focal = FOCAL_ROWS[s.excelRow];
                 return (
                   <tr key={`${s.excelRow}-${s.susceptibilityMeasure}`} className={`border-b border-slate-100 align-top last:border-0 ${focal ? focal.bg : ''}`}>
-                    <td className="px-3 py-2.5 font-mono text-xs font-semibold text-slate-500">#{s.excelRow}</td>
                     <td className="px-3 py-2.5">
                       <p className="font-medium text-slate-800">
                         {s.authors} ({s.year})

@@ -74,7 +74,7 @@
             { "label": "Biotic resistance test", "value": "Native species richness vs. non-native residuals: rs = −0.034, p = 0.400 (n = 597) — Table 1." },
             { "label": "Human activity test", "value": "GDP rs = 0.550, % urban area rs = 0.556, population density rs = 0.306 (all p < 0.0001) — Table 1." },
             { "label": "Independent effects", "value": "GDP 43.06 %, urban 13.94 %, population 13.36 % (70.36 % combined) vs. native richness 5.16 % — Table 2." },
-            { "label": "Verdict (Hi-K Row 95)", "value": "Questioned — regional native richness is not a barrier against fish establishment at global scale." }
+            { "label": "Verdict", "value": "Questioned — regional native richness is not a barrier against fish establishment at global scale." }
           ],
           "sourceIds": ["lep-e1", "lep-e2", "lep-e3"]
         }
@@ -204,7 +204,7 @@
             { "label": "Field sites (Fig. 3)", "value": "ln(R_Nile tilapia) vs. site richness (5 sites): F = 254.8, P = 0.001, R² = 0.988." },
             { "label": "All 16 surveys (Figs 4–5)", "value": "ln(R): F = 55.14, P < 0.001, R² = 0.798; total tilapia weight: F = 11.83, P = 0.004, R² = 0.458." },
             { "label": "Mesocosms (Fig. 6)", "value": "Relative growth fell from 1.98 ± 0.11 (1 sp.) to 0.38 ± 0.05 (5 spp.); ANOVA F(4, 16) = 25.56, P < 0.001; linear R² = 0.673." },
-            { "label": "Verdict (Hi-K Row 71)", "value": "Supported — species diversity defends against Nile tilapia biomass and growth in both rivers and mesocosms." }
+            { "label": "Verdict", "value": "Supported — species diversity defends against Nile tilapia biomass and growth in both rivers and mesocosms." }
           ],
           "sourceIds": ["gu-e1", "gu-e2", "gu-e3"]
         }
@@ -329,7 +329,7 @@
             { "label": "Species richness S (day 14)", "value": "No effect on either invader: Cryptomonas t = 0.14, P = 0.89, r² < 0.01; C. raciborskii t = 1.36, P = 0.18, r² = 0.06." },
             { "label": "Shannon H' & multiple reg.", "value": "C. raciborskii unrelated to H' (P = 0.39, r² = 0.03). For Cryptomonas, H' dropped from r² = 0.20 (positive!) to 0.06 once herbivory (0.31) & C. reinhardtii (0.31) entered (Table 2)." },
             { "label": "Productivity & herbivory", "value": "Unimodal invasibility along nutrients (C. raciborskii peak 40 µg P L⁻¹, r² = 0.66; Cryptomonas peak 80–160 µg P L⁻¹, r² = 0.54; Table 2, Fig. 2b)." },
-            { "label": "Verdict (Hi-K Row 144)", "value": "Undecided — taxonomic diversity per se failed to resist invasion, yet biotic herbivory & specific resident traits strongly controlled outcomes." }
+            { "label": "Verdict", "value": "Undecided — taxonomic diversity per se failed to resist invasion, yet biotic herbivory & specific resident traits strongly controlled outcomes." }
           ],
           "sourceIds": ["spe-e1", "spe-e2", "spe-e3", "spe-e4"]
         }

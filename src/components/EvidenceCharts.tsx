@@ -775,9 +775,9 @@ export function EvidenceCharts({ initialStudy }: { initialStudy?: StudyId }) {
           value={view}
           onChange={setView}
           options={[
-            { value: 'leprieur2008', label: '#95 · Leprieur 2008' },
-            { value: 'gu2014', label: '#71 · Gu 2014' },
-            { value: 'sperfeld2010', label: '#144 · Sperfeld 2010' },
+            { value: 'leprieur2008', label: 'Leprieur 2008' },
+            { value: 'gu2014', label: 'Gu 2014' },
+            { value: 'sperfeld2010', label: 'Sperfeld 2010' },
           ]}
         />
         <div className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 shadow-xs">

@@ -21,7 +21,7 @@ export function Overview({ go }: { go: (tab: string, focusStudy?: StudyId) => vo
           <div className="flex flex-col justify-between bg-gradient-to-br from-river-900 via-river-700 to-[#165e6d] p-6 text-white sm:p-8">
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-0.5 font-mono text-[11px] font-medium text-river-50">
-                Hi Knowledge · BR · Rows #95, #71, #144
+                Hi Knowledge · Biotic Resistance (BR)
               </span>
               <h1 className="mt-3 font-serif text-3xl font-semibold leading-tight sm:text-[2.2rem]">
                 Biotic Resistance across Freshwater Scales
@@ -51,8 +51,8 @@ export function Overview({ go }: { go: (tab: string, focusStudy?: StudyId) => vo
 
               <div className="grid grid-cols-3 gap-3 border-t border-white/15 pt-4">
                 <div>
-                  <p className="font-mono text-base font-bold text-white">3 / 3</p>
-                  <p className="text-[11px] text-river-100/85">Hi-K Excel rows</p>
+                  <p className="font-mono text-base font-bold text-white">3</p>
+                  <p className="text-[11px] text-river-100/85">Freshwater studies</p>
                 </div>
                 <div>
                   <p className="font-mono text-base font-bold text-white">Q · S · U</p>
@@ -116,10 +116,7 @@ export function Overview({ go }: { go: (tab: string, focusStudy?: StudyId) => vo
                   alt={`${s.shortName} freshwater study system illustration`}
                   className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
                 />
-                <div className="absolute inset-x-3 top-3 flex items-center justify-between gap-2">
-                  <span className="rounded-full bg-white/95 px-2.5 py-0.5 font-mono text-[11px] font-bold text-river-900 shadow-sm backdrop-blur">
-                    Row #{s.hiKnowledge.excelRow}
-                  </span>
+                <div className="absolute right-3 top-3">
                   <VerdictPill verdict={s.verdict} />
                 </div>
               </div>

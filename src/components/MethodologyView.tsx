@@ -51,7 +51,7 @@ export function MethodologyView() {
   return (
     <div className="space-y-6">
       <SectionHeader eyebrow="Reproducibility" title="Methodology, exports & references">
-        Extracted verbatim from Hi Knowledge Rows #95, #71, and #144.
+        Extracted verbatim from three Hi Knowledge freshwater publications.
       </SectionHeader>
 
       <div className="grid gap-5 lg:grid-cols-[1.45fr_1fr]">
@@ -63,8 +63,8 @@ export function MethodologyView() {
               <code className="font-mono text-xs">Hi-K_Biotic_resistance.xlsx</code> (170 total / 20 freshwater tests) via Python.
             </li>
             <li>
-              <strong className="text-slate-900">Selection:</strong> Three pure freshwater workbook rows covering all three verdicts — #95
-              Leprieur (2008), #71 Gu (2014), and #144 Sperfeld (2010).
+              <strong className="text-slate-900">Selection:</strong> Three pure freshwater studies from the Hi Knowledge workbook covering all
+              three verdicts — Leprieur (2008), Gu (2014), and Sperfeld (2010).
             </li>
             <li>
               <strong className="text-slate-900">Traceability:</strong> Coded H–O–C–E claims with verbatim quotes, table/figure references, and
@@ -115,9 +115,7 @@ export function MethodologyView() {
               <div>
                 <p>
                   <strong>{s.authors}</strong> ({s.year}). {s.title}. <em>{s.journal}</em>.{' '}
-                  <span className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] text-slate-600">
-                    Row #{s.hiKnowledge.excelRow} · {s.verdict}
-                  </span>
+                  <span className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] text-slate-600">{s.verdict}</span>
                 </p>
                 <div className="mt-1 flex flex-wrap gap-3 font-mono text-xs">
                   <a href={s.doiUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-river-700 hover:underline">
