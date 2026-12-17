@@ -31,7 +31,7 @@
 
 ### Hypothesis (Task 1)
 - **Biotic Resistance Hypothesis (`BR`)** — *"An ecosystem with high biodiversity is more resistant against non-native species than an ecosystem with lower biodiversity"* (Elton, 1958; Jeschke & Heger, 2018).
-- In the official Hi Knowledge expert-annotated workbook (`data/raw/Hi-K_Biotic_resistance.xlsx`, $n = 170$ coded empirical tests globally; $n = 20$ freshwater tests), freshwater evidence is evenly split (**8 Supported, 4 Undecided, 8 Questioned**) and exhibits a sharp methodological divide: observational freshwater tests are **58.3% Questioned** (7/12), whereas experimental freshwater tests are **62.5% Supported** (5/8).
+- In the official Hi Knowledge expert-annotated workbook (`data/raw/Hi-K_Biotic_resistance.xlsx`, $n = 170$ coded empirical tests globally), **20 tests** are classified as freshwater or mixed-habitat (15 strictly freshwater plus 5 mixed-habitat tests: 3 terrestrial & freshwater, 1 freshwater & marine, 1 terrestrial/freshwater/marine). Across these 20 tests, evidence is evenly split (**8 Supported, 4 Undecided, 8 Questioned**) and exhibits a sharp methodological divide: observational tests are **58.3% Questioned** (7/12), whereas experimental tests are **62.5% Supported** (5/8).
 
 ### Three Focal Publications (Task 2 — All Directly Inside `Hi-K_Biotic_resistance.xlsx`)
 
@@ -55,8 +55,8 @@
 
 ## Methodology (Summary — see full ≤1-page note in [docs/methodology.md](docs/methodology.md))
 
-1. **Hi Knowledge Baseline:** Archived `Biology_v1.json` and `Hi-K_Biotic_resistance.xlsx` and parsed all 170 global / 20 freshwater tests via `data/scripts/process_hik_data.py`.
-2. **H–O–C–E Extraction:** Inspected full published texts (plus Leprieur's `Dataset S1`, 1,055 basins) and structured each study into **Hypothesis (H)**, **Operationalization (O)**, **Context (C)**, and **Evidence (E)** with verbatim excerpts and DOI links in `data/processed/hoce_studies.json`.
+1. **Hi Knowledge Baseline:** Archived `Biology_v1.json` and `Hi-K_Biotic_resistance.xlsx` and parsed all 170 global tests plus the 20 tests whose habitat matches freshwater (15 strictly freshwater + 5 mixed-habitat) via `data/scripts/process_hik_data.py`.
+2. **H–O–C–E Extraction:** Inspected full published texts (plus Leprieur's `Dataset S1`, 1,055 basins) and structured each study into **Hypothesis (H)**, **Operationalization (O)**, **Context (C)**, and **Evidence (E)** with verbatim excerpts and DOI links in `data/processed/hoce_studies.json` (curated extraction checked by automated tests).
 3. **Measurement vs. Meaning (Task 4):**
    - *Measurement, scale & stage shift (Leprieur 2008 vs. Gu 2014):* Same taxon (freshwater fishes) and biodiversity predictor (`Number of native species`), but moving from global observational basin counts (human activity = 70.36%) to local river catches and controlled mesocosms measuring **post-establishment biomass & somatic growth** flips the verdict (*Questioned* → *Supported*).
    - *Genuine meaning shift (Gu 2014 vs. Sperfeld 2010 & within Sperfeld 2010):* Both are controlled freshwater richness experiments, yet Sperfeld embeds richness in a two-trophic-level food web where richness per se is negligible and **top-down generalist herbivory + resident/invader traits** control resistance in opposite directions for the two invaders (*Supported* → *Undecided*).
@@ -86,9 +86,10 @@
 │   └── screenshots/                      # Live browser screenshots embedded above
 └── src/
     ├── types/schema.ts                   # Strict TypeScript interfaces
+    ├── lib/                              # Hash router, CSV/citation export, text-fragment & chart helpers (+ unit tests)
     ├── data/
-    │   ├── studies.ts                    # Typed dataset loader & Measurement-vs-Meaning contrasts
-    │   └── __tests__/dataIntegrity.test.ts # Vitest citation, row-ID & statistical integrity tests
+    │   ├── studies.ts                    # Typed dataset loader, asset URLs & Measurement-vs-Meaning contrasts
+    │   └── __tests__/dataIntegrity.test.ts # Vitest citation, row-ID, URL, sync & statistical integrity tests
     └── components/                       # Modular React + SVG/D3 interactive views
 ```
 
@@ -96,22 +97,28 @@
 
 ## Local Development, Testing & Reproducibility
 
-**Prerequisites:** Node.js ≥ 20 and Python ≥ 3.10 (optional, for re-running data scripts).
+**Prerequisites:** Node.js ≥ 22.12 and Python ≥ 3.10 (optional, for re-running data scripts).
 
 ```bash
 npm install
 npm run dev          # Start local dev server
-npm run test         # Run Vitest data, row-ID & citation integrity tests
+npm run test         # Run Vitest data-integrity and library unit tests
 npm run build        # TypeScript typecheck + production bundle into dist/
 npm run preview      # Preview production build locally
 ```
 
+Tabs, the selected Evidence study, and open source passages are deep-linkable through the URL hash (e.g. `#/evidence/gu2014?source=gu-e3`), so views survive refresh and work with browser Back/Forward.
+
 To regenerate the processed Hi Knowledge and supplementary datasets from `data/raw/`:
 
 ```bash
+npm run data         # runs both Python scripts below
+# or individually:
 python data/scripts/process_hik_data.py
 python data/scripts/process_supplementary.py
 ```
+
+The canonical H–O–C–E extraction (`data/processed/hoce_studies.json`) is curated from the published papers; there is no automated PDF extractor. Its workbook row IDs, verdicts, source IDs, URL schemes, and key statistics are validated by `src/data/__tests__/dataIntegrity.test.ts`.
 
 ---
 
@@ -120,4 +127,4 @@ python data/scripts/process_supplementary.py
 In accordance with the EcoAIRE screening task requirements, **Google Antigravity** (powered by Gemini and Claude models) was used as an AI coding and research assistant during this project to:
 - Parse the official Hi Knowledge dataset (`Biology_v1.json`, `Hi-K_Biotic_resistance.xlsx`) and assist in structuring the H–O–C–E JSON extraction from the full PDFs of Leprieur et al. (2008), Gu et al. (2014), and Sperfeld et al. (2010).
 - Write the Python reproducibility scripts, React/TypeScript/Tailwind/D3 interactive frontend components, Vitest integrity tests, and browser visual checks.
-- All scientific claims, verbatim quotes, and published statistical values were transcribed directly from the source PDFs and verified programmatically against the archived Hi Knowledge workbook (`Rows #71, #95, #144`). Subscription PDFs are not redistributed in this repository.
+- Scientific claims, verbatim quotes, and published statistical values were transcribed from the source PDFs and checked against the archived Hi Knowledge workbook (`Rows #71, #95, #144`). Automated tests validate workbook row IDs, verdicts, source resolution, HTTPS links, JSON copy sync, and a subset of key published statistics; remaining values were verified manually during extraction. Subscription PDFs are not redistributed in this repository.

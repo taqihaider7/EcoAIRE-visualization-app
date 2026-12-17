@@ -30,6 +30,37 @@ export const studies: Study[] = dataset.studies;
 export const evidence = dataset.evidence;
 export const hypothesis = dataset.hypothesis;
 
+/** Base-path aware image URLs (works for GitHub Pages subpaths and local preview). */
+const ASSET_BASE = import.meta.env.BASE_URL ?? './';
+export const studyImages: Record<StudyId, string> = {
+  leprieur2008: `${ASSET_BASE}images/study-leprieur.jpg`,
+  gu2014: `${ASSET_BASE}images/study-gu.jpg`,
+  sperfeld2010: `${ASSET_BASE}images/study-sperfeld.jpg`,
+};
+export const studyImagesWebp: Record<StudyId, string> = {
+  leprieur2008: `${ASSET_BASE}images/study-leprieur.webp`,
+  gu2014: `${ASSET_BASE}images/study-gu.webp`,
+  sperfeld2010: `${ASSET_BASE}images/study-sperfeld.webp`,
+};
+export const heroImage = `${ASSET_BASE}images/hero-watershed.jpg`;
+export const heroImageWebp = `${ASSET_BASE}images/hero-watershed.webp`;
+
+/** H–O–C–E detail labels that flag divergence across studies (highlighted by the matrix toggle). */
+export const DIVERGENCE_LABELS = new Set([
+  'Invasion stage',
+  'Mechanism assumed',
+  'Predictor (biodiversity)',
+  'Response (resistance)',
+  'Response (invasibility)',
+  'Trophic & abiotic factors',
+  'Design',
+  'Spatial grain / extent',
+  'Key contextual driver',
+  'Pelagic vs. sessile context',
+  'Key resident traits',
+  'Verdict',
+]);
+
 export const PILLARS: { id: Pillar; name: string; question: string }[] = [
   { id: 'H', name: 'Hypothesis', question: 'What does the study claim?' },
   { id: 'O', name: 'Operationalization', question: 'How is it tested? Which variables or measures?' },
@@ -173,7 +204,7 @@ export const dimensions: { dimension: string; kind: 'measurement' | 'meaning'; v
     kind: 'measurement',
     values: {
       leprieur2008: 'Global observational (n = 597); propagule pressure proxied by GDP, urban %, population',
-      gu2014: 'Paired regional fishery surveys (16 surveys) + substitutive lab mesocosms',
+      gu2014: 'Paired regional fishery surveys (16 surveys) + substitutive outdoor mesocosms',
       sperfeld2010: 'Factorial lab microcosms (productivity gradient + random 3/4/6-spp. assemblies ± grazer)',
     },
   },

@@ -1,5 +1,18 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { contrasts, dataset, evidence, getSource, hik, PILLARS, studies, supplementary } from '../studies';
+import {
+  contrasts,
+  dataset,
+  DIVERGENCE_LABELS,
+  evidence,
+  getSource,
+  hik,
+  hypothesis,
+  PILLARS,
+  studies,
+  supplementary,
+} from '../studies';
 
 describe('H-O-C-E study dataset integrity (strictly from Hi-K_Biotic_resistance.xlsx)', () => {
   it('contains 3 freshwater studies strictly from the Hi Knowledge Excel workbook with complete H-O-C-E pillars', () => {
@@ -76,5 +89,64 @@ describe('H-O-C-E study dataset integrity (strictly from Hi-K_Biotic_resistance.
     expect(hik.freshwater.n).toBe(20);
     expect(hik.freshwaterStudies).toHaveLength(20);
     expect(dataset.hypothesis.id).toBe('BR');
+  });
+
+  it('documents the mixed-habitat composition of the 20 freshwater-matching rows', () => {
+    const strict = hik.freshwaterStudies.filter((s) => s.habitat.toLowerCase() === 'freshwater');
+    const mixed = hik.freshwaterStudies.filter((s) => s.habitat.toLowerCase() !== 'freshwater');
+    expect(strict).toHaveLength(15);
+    expect(mixed).toHaveLength(5);
+    for (const s of mixed) expect(s.habitat.toLowerCase()).toContain('freshwater');
+    expect(new Set(hik.freshwaterStudies.map((s) => s.excelRow)).size).toBe(20);
+  });
+
+  it('uses https URLs across every external link field', () => {
+    const urls: string[] = [
+      hypothesis.hiKnowledgeUrl,
+      hik.source.network,
+      hik.source.workbook,
+      ...studies.flatMap((s) => [
+        s.doiUrl,
+        ...(s.fullTextUrl ? [s.fullTextUrl] : []),
+        ...s.sources.map((x) => x.url),
+      ]),
+    ];
+    for (const u of urls) expect(u, `Insecure URL: ${u}`).toMatch(/^https:\/\//);
+  });
+
+  it('keeps src/data JSON copies byte-identical to data/processed', () => {
+    const root = process.cwd();
+    for (const rel of ['hik_br_summary.json', 'supplementary_summary.json']) {
+      const src = readFileSync(resolve(root, 'src/data', rel), 'utf8');
+      const processed = readFileSync(resolve(root, 'data/processed', rel), 'utf8');
+      expect(src, `${rel} is out of sync with data/processed`).toBe(processed);
+    }
+  });
+
+  it('has unique detail labels per pillar and covers every divergence label', () => {
+    const allLabels = new Set<string>();
+    for (const s of studies) {
+      for (const p of PILLARS) {
+        const labels = s.hoce[p.id].details.map((d) => d.label);
+        expect(new Set(labels).size, `Duplicate detail label in ${s.id} ${p.id}`).toBe(labels.length);
+        for (const label of labels) allLabels.add(label);
+      }
+    }
+    for (const label of DIVERGENCE_LABELS) {
+      expect(allLabels.has(label), `DIVERGENCE_LABELS entry not found in dataset: ${label}`).toBe(true);
+    }
+  });
+
+  it('provides structured invader regime outcomes for both Sperfeld invaders', () => {
+    const regimes = evidence.sperfeld2010.invaderRegimes;
+    expect(regimes).toHaveLength(2);
+    expect(regimes.some((r) => /Cylindrospermopsis/i.test(r.invader))).toBe(true);
+    expect(regimes.some((r) => /Cryptomonas/i.test(r.invader))).toBe(true);
+    for (const r of regimes) {
+      expect(r.withoutHerbivory.length).toBeGreaterThan(10);
+      expect(r.lowHerbivoryAg.length).toBeGreaterThan(10);
+      expect(r.highHerbivory.length).toBeGreaterThan(10);
+      expect(r.peakNutrient).toMatch(/µg P L/);
+    }
   });
 });

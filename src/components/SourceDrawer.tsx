@@ -1,18 +1,10 @@
 import { useEffect, useRef } from 'react';
 import { ChevronLeft, ChevronRight, ExternalLink, Quote, X } from 'lucide-react';
 import { getSource } from '../data/studies';
-import { StudyDot, VerdictPill } from './ui';
+import { textFragmentUrl } from '../lib/textFragment';
+import { CopyButton, StudyDot, VerdictPill } from './ui';
 
-/** Build a Text Fragment link (#:~:text=start,end) so supporting browsers highlight the passage. */
-export function textFragmentUrl(url: string, quote: string): string {
-  const segment = quote.split('…')[0].replace(/[“”‘’"]/g, '').trim();
-  const words = segment.split(/\s+/).filter(Boolean);
-  if (words.length < 4) return url;
-  const enc = (s: string) => encodeURIComponent(s).replace(/-/g, '%2D');
-  const start = words.slice(0, 5).join(' ');
-  const end = words.length > 10 ? words.slice(-4).join(' ').replace(/[.,;:]$/, '') : '';
-  return `${url}#:~:text=${enc(start)}${end ? ',' + enc(end) : ''}`;
-}
+export { textFragmentUrl };
 
 export function SourceDrawer({
   id,
@@ -24,17 +16,69 @@ export function SourceDrawer({
   onClose: () => void;
 }) {
   const closeRef = useRef<HTMLButtonElement>(null);
-  const entry = id ? getSource(id) : undefined;
+  const panelRef = useRef<HTMLElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const onCloseRef = useRef(onClose);
 
   useEffect(() => {
-    if (!id) return;
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
+  const entry = id ? getSource(id) : undefined;
+  const open = Boolean(entry);
+  const sourceId = entry?.source.id;
+
+  // Modal behaviour: move focus in, trap Tab, lock background scroll, mark app inert, restore focus on close.
+  useEffect(() => {
+    if (!open) return;
+    const previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const shell = document.getElementById('app-shell');
+    shell?.setAttribute('inert', '');
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     closeRef.current?.focus();
+
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onCloseRef.current();
+        return;
+      }
+      if (e.key !== 'Tab' || !panelRef.current) return;
+      const focusables = Array.from(
+        panelRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((el) => el.getClientRects().length > 0);
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const active = document.activeElement;
+      if (!panelRef.current.contains(active)) {
+        e.preventDefault();
+        first.focus();
+      } else if (e.shiftKey && active === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && active === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
+
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [id, onClose]);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      shell?.removeAttribute('inert');
+      document.body.style.overflow = prevOverflow;
+      if (previouslyFocused && document.contains(previouslyFocused)) previouslyFocused.focus();
+    };
+  }, [open]);
+
+  // Reset the scrollable body whenever the displayed source changes (prev/next navigation).
+  useEffect(() => {
+    if (sourceId) bodyRef.current?.scrollTo({ top: 0 });
+  }, [sourceId]);
 
   if (!entry) return null;
   const { source, study } = entry;
@@ -43,15 +87,19 @@ export function SourceDrawer({
   const next = idx < study.sources.length - 1 ? study.sources[idx + 1] : null;
 
   const isPmc = source.url.includes('pmc.ncbi.nlm.nih.gov');
-  const href = isPmc && source.kind !== 'data' ? textFragmentUrl(source.url, source.quote) : source.url;
+  const highlightInFullText = isPmc && source.kind !== 'data';
+  const href = highlightInFullText ? textFragmentUrl(source.url, source.quote) : source.url;
+
+  const quoteText = `“${source.quote}” — ${study.authors} (${study.year}), ${study.journal}. ${source.section} (${source.label}). ${source.url}`;
+  const citationText = `${study.authors} (${study.year}). ${study.title}. ${study.journal}. ${study.doiUrl}`;
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-labelledby="source-title">
       <div className="animate-fade-in absolute inset-0 bg-river-900/35 backdrop-blur-[2px]" onClick={onClose} aria-hidden />
-      <aside className="animate-slide-in relative flex h-full w-full max-w-lg flex-col bg-white shadow-2xl">
+      <aside ref={panelRef} className="animate-slide-in relative flex h-full w-full max-w-lg flex-col bg-white shadow-2xl">
         <div className="sticky top-0 flex items-start justify-between gap-4 border-b border-slate-200 bg-white px-6 py-4">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-river-500">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-river-700">
               Source trace · {idx + 1} of {study.sources.length} in study
             </p>
             <h3 id="source-title" className="mt-1 font-serif text-xl font-semibold text-river-900">
@@ -63,14 +111,14 @@ export function SourceDrawer({
             ref={closeRef}
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 cursor-pointer"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 cursor-pointer"
             aria-label="Close source panel"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="flex-1 space-y-6 overflow-y-auto px-6 py-6">
+        <div ref={bodyRef} className="flex-1 space-y-6 overflow-y-auto px-6 py-6">
           <div className="flex flex-wrap items-center gap-2">
             <StudyDot color={study.color} />
             <span className="text-sm font-semibold text-slate-800">{study.shortName}</span>
@@ -81,6 +129,10 @@ export function SourceDrawer({
             <Quote className="absolute -top-2 left-3 h-4 w-4 text-river-200" aria-hidden />
             <p className="quote-mark text-[15.5px] leading-relaxed text-slate-800">“{source.quote}”</p>
           </blockquote>
+          <div className="flex flex-wrap items-center gap-2">
+            <CopyButton text={quoteText} label="Copy quote" />
+            <CopyButton text={citationText} label="Copy citation" />
+          </div>
           <p className="text-xs leading-relaxed text-slate-500">
             Verbatim excerpt from the published paper; “…” marks omitted words. Bracketed citations are the authors’ own references.
           </p>
@@ -107,7 +159,8 @@ export function SourceDrawer({
               rel="noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-lg bg-river-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-river-900"
             >
-              {isPmc ? 'Open & highlight passage in full text' : 'Open publication / DOI'} <ExternalLink className="h-4 w-4" />
+              {highlightInFullText ? 'Open & highlight passage in full text' : source.kind === 'data' ? 'Open dataset / source' : 'Open publication / DOI'}{' '}
+              <ExternalLink className="h-4 w-4" aria-hidden />
             </a>
             <div className="grid grid-cols-2 gap-2">
               <a
@@ -116,7 +169,7 @@ export function SourceDrawer({
                 rel="noreferrer"
                 className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium text-river-700 transition hover:bg-river-50"
               >
-                DOI <ExternalLink className="h-3.5 w-3.5" />
+                DOI <ExternalLink className="h-3.5 w-3.5" aria-hidden />
               </a>
               {study.fullTextUrl && (
                 <a
@@ -125,30 +178,32 @@ export function SourceDrawer({
                   rel="noreferrer"
                   className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium text-river-700 transition hover:bg-river-50"
                 >
-                  {study.fullTextLabel ?? 'Full text'} <ExternalLink className="h-3.5 w-3.5" />
+                  {study.fullTextLabel ?? 'Full text'} <ExternalLink className="h-3.5 w-3.5" aria-hidden />
                 </a>
               )}
             </div>
           </div>
         </div>
 
-        <div className="sticky bottom-0 flex items-center justify-between border-t border-slate-200 bg-slate-50 px-6 py-3">
+        <div className="sticky bottom-0 flex items-center justify-between gap-2 border-t border-slate-200 bg-slate-50 px-4 py-3 sm:px-6">
           <button
             type="button"
             disabled={!prev}
             onClick={() => prev && onSelect(prev.id)}
-            className="inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 text-xs font-medium text-river-700 transition hover:bg-white disabled:opacity-35 cursor-pointer disabled:cursor-default"
+            className="inline-flex min-h-8 min-w-0 items-center gap-1 rounded-md px-2.5 py-1.5 text-xs font-medium text-river-700 transition hover:bg-white disabled:opacity-35 cursor-pointer disabled:cursor-default"
           >
-            <ChevronLeft className="h-4 w-4" /> {prev ? prev.label : 'Start'}
+            <ChevronLeft className="h-4 w-4 shrink-0" aria-hidden />
+            <span className="max-w-[110px] truncate">{prev ? prev.label : 'Start'}</span>
           </button>
-          <span className="font-mono text-[11px] text-slate-400">Esc to close</span>
+          <span className="shrink-0 font-mono text-[11px] text-slate-500">Esc to close</span>
           <button
             type="button"
             disabled={!next}
             onClick={() => next && onSelect(next.id)}
-            className="inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 text-xs font-medium text-river-700 transition hover:bg-white disabled:opacity-35 cursor-pointer disabled:cursor-default"
+            className="inline-flex min-h-8 min-w-0 items-center gap-1 rounded-md px-2.5 py-1.5 text-xs font-medium text-river-700 transition hover:bg-white disabled:opacity-35 cursor-pointer disabled:cursor-default"
           >
-            {next ? next.label : 'End'} <ChevronRight className="h-4 w-4" />
+            <span className="max-w-[110px] truncate">{next ? next.label : 'End'}</span>
+            <ChevronRight className="h-4 w-4 shrink-0" aria-hidden />
           </button>
         </div>
       </aside>

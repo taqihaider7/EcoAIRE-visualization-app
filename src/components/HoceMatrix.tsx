@@ -1,31 +1,10 @@
 import { useMemo, useState } from 'react';
 import { Check, ChevronDown, ChevronUp, Sparkles } from 'lucide-react';
-import { PILLARS, studies } from '../data/studies';
+import { DIVERGENCE_LABELS, PILLARS, studies, studyImages } from '../data/studies';
 import type { Pillar, StudyId } from '../types/schema';
 import { Card, SectionHeader, Segmented, SourceList, StudyDot, VerdictPill } from './ui';
 
 type PillarFilter = 'all' | Pillar;
-
-const STUDY_THUMB: Record<StudyId, string> = {
-  leprieur2008: './images/study-leprieur.jpg',
-  gu2014: './images/study-gu.jpg',
-  sperfeld2010: './images/study-sperfeld.jpg',
-};
-
-const KEY_LABELS = new Set([
-  'Invasion stage',
-  'Mechanism assumed',
-  'Predictor (biodiversity)',
-  'Response (resistance)',
-  'Response (invasibility)',
-  'Trophic & abiotic factors',
-  'Design',
-  'Spatial grain / extent',
-  'Key contextual driver',
-  'Pelagic vs. sessile context',
-  'Key resident traits',
-  'Verdict',
-]);
 
 export function HoceMatrix() {
   const [selected, setSelected] = useState<StudyId[]>(studies.map((s) => s.id));
@@ -49,19 +28,22 @@ export function HoceMatrix() {
         Filter studies or pillars; click any source badge to inspect the verbatim passage.
       </SectionHeader>
 
-      <Card className="sticky top-[62px] z-20 mb-6 flex flex-wrap items-center gap-x-5 gap-y-2.5 border-river-200/80 bg-white/95 px-4 py-2.5 backdrop-blur">
+      <Card className="sticky top-[var(--header-h,62px)] z-20 mb-6 flex flex-wrap items-center gap-x-5 gap-y-2.5 border-river-200/80 bg-white/95 px-4 py-2.5 backdrop-blur">
         <fieldset className="flex flex-wrap items-center gap-1.5">
           <legend className="sr-only">Studies</legend>
           {studies.map((s) => {
             const on = selected.includes(s.id);
+            const isLast = on && selected.length === 1;
             return (
               <button
                 key={s.id}
                 type="button"
                 aria-pressed={on}
+                disabled={isLast}
+                title={isLast ? 'At least one study must stay visible' : undefined}
                 onClick={() => toggleStudy(s.id)}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition cursor-pointer ${
-                  on ? 'border-slate-300 bg-white text-slate-800 shadow-sm' : 'border-dashed border-slate-300 bg-slate-50 text-slate-400'
+                className={`inline-flex min-h-7 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition cursor-pointer disabled:cursor-not-allowed disabled:opacity-70 ${
+                  on ? 'border-slate-300 bg-white text-slate-800 shadow-sm' : 'border-dashed border-slate-300 bg-slate-50 text-slate-500'
                 }`}
               >
                 <span className="flex h-3.5 w-3.5 items-center justify-center rounded-full" style={{ background: on ? s.color : '#cbd5e1' }}>
@@ -114,7 +96,7 @@ export function HoceMatrix() {
                     <div className="flex flex-1 flex-col p-4">
                       <div className="mb-2.5 flex items-center justify-between gap-2">
                         <span className="inline-flex items-center gap-2 text-sm font-semibold text-slate-800">
-                          <img src={STUDY_THUMB[s.id]} alt="" className="h-6 w-9 rounded object-cover ring-1 ring-slate-200" />
+                          <img src={studyImages[s.id]} alt="" width={36} height={24} loading="lazy" decoding="async" className="h-6 w-9 rounded object-cover ring-1 ring-slate-200" />
                           <StudyDot color={s.color} size={8} />
                           {s.shortName}
                         </span>
@@ -123,9 +105,9 @@ export function HoceMatrix() {
 
                       <p className="font-serif text-[15px] font-medium leading-snug text-river-900">{entry.headline}</p>
 
-                      <dl className="mt-3 space-y-1.5">
+                      <dl id={`details-${key}`} className="mt-3 space-y-1.5">
                         {shownDetails.map((d) => {
-                          const hot = highlight && KEY_LABELS.has(d.label);
+                          const hot = highlight && DIVERGENCE_LABELS.has(d.label);
                           return (
                             <div
                               key={d.label}
@@ -143,8 +125,10 @@ export function HoceMatrix() {
                       {entry.details.length > 2 && (
                         <button
                           type="button"
+                          aria-expanded={isOpen}
+                          aria-controls={`details-${key}`}
                           onClick={() => toggleCard(key)}
-                          className="mt-2 inline-flex items-center gap-1 self-start text-xs font-medium text-river-700 hover:underline cursor-pointer"
+                          className="mt-2 inline-flex min-h-7 items-center gap-1 self-start text-xs font-medium text-river-700 hover:underline cursor-pointer"
                         >
                           {isOpen ? (
                             <>

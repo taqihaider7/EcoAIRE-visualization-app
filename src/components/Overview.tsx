@@ -1,17 +1,23 @@
 import { ArrowRight, BarChart3, Network } from 'lucide-react';
-import { allSourceIds, hik, hypothesis, studies } from '../data/studies';
+import {
+  allSourceIds,
+  heroImage,
+  heroImageWebp,
+  hik,
+  hypothesis,
+  studies,
+  studyImages,
+  studyImagesWebp,
+} from '../data/studies';
+import type { Tab } from '../lib/router';
 import type { StudyId } from '../types/schema';
+import { Glossary } from './Glossary';
 import { Card, SourceList, VerdictPill } from './ui';
 
-const STUDY_IMAGE: Record<StudyId, string> = {
-  leprieur2008: './images/study-leprieur.jpg',
-  gu2014: './images/study-gu.jpg',
-  sperfeld2010: './images/study-sperfeld.jpg',
-};
-
-export function Overview({ go }: { go: (tab: string, focusStudy?: StudyId) => void }) {
+export function Overview({ go }: { go: (tab: Tab, focusStudy?: StudyId) => void }) {
   const fw = hik.freshwater;
   const totalSources = allSourceIds().length;
+  const verdicts = new Set(studies.map((s) => s.verdict));
 
   return (
     <div className="space-y-8">
@@ -38,7 +44,7 @@ export function Overview({ go }: { go: (tab: string, focusStudy?: StudyId) => vo
                   onClick={() => go('matrix')}
                   className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-river-900 shadow-sm transition hover:bg-river-50 cursor-pointer"
                 >
-                  Compare H–O–C–E <ArrowRight className="h-4 w-4" />
+                  Compare H–O–C–E <ArrowRight className="h-4 w-4" aria-hidden />
                 </button>
                 <button
                   type="button"
@@ -51,28 +57,34 @@ export function Overview({ go }: { go: (tab: string, focusStudy?: StudyId) => vo
 
               <div className="grid grid-cols-3 gap-3 border-t border-white/15 pt-4">
                 <div>
-                  <p className="font-mono text-base font-bold text-white">3</p>
-                  <p className="text-[11px] text-river-100/85">Freshwater studies</p>
+                  <p className="font-mono text-base font-bold text-white">{studies.length}</p>
+                  <p className="text-[11px] text-river-100/90">Freshwater studies</p>
                 </div>
                 <div>
-                  <p className="font-mono text-base font-bold text-white">Q · S · U</p>
-                  <p className="text-[11px] text-river-100/85">All 3 verdicts</p>
+                  <p className="font-mono text-base font-bold text-white">{verdicts.size}</p>
+                  <p className="text-[11px] text-river-100/90">Distinct verdicts</p>
                 </div>
                 <div>
                   <p className="font-mono text-base font-bold text-white">{totalSources}</p>
-                  <p className="text-[11px] text-river-100/85">Traced passages</p>
+                  <p className="text-[11px] text-river-100/90">Traced passages</p>
                 </div>
               </div>
             </div>
           </div>
 
           <div className="relative flex min-h-[260px] flex-col justify-end overflow-hidden bg-river-50">
-            <img
-              src="./images/hero-watershed.jpg"
-              alt="Freshwater watershed illustration from headwaters to river basin"
-              className="absolute inset-0 h-full w-full object-cover"
-            />
-            <div className="relative m-4 rounded-xl border border-white/60 bg-white/92 p-4 shadow-md backdrop-blur">
+            <picture className="absolute inset-0 block h-full w-full">
+              <source srcSet={heroImageWebp} type="image/webp" />
+              <img
+                src={heroImage}
+                alt="Freshwater watershed illustration from headwaters to river basin"
+                width={1200}
+                height={675}
+                decoding="async"
+                className="h-full w-full object-cover"
+              />
+            </picture>
+            <div className="relative m-4 rounded-xl border border-white/60 bg-white/90 p-4 shadow-md backdrop-blur">
               <div className="flex items-center justify-between gap-2">
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-river-700">
                   Hi-K Freshwater Baseline (n = {fw.n})
@@ -82,10 +94,10 @@ export function Overview({ go }: { go: (tab: string, focusStudy?: StudyId) => vo
                   onClick={() => go('hik')}
                   className="inline-flex items-center gap-1 text-xs font-semibold text-river-700 hover:underline cursor-pointer"
                 >
-                  <Network className="h-3.5 w-3.5" /> Network
+                  <Network className="h-3.5 w-3.5" aria-hidden /> Network
                 </button>
               </div>
-              <div className="mt-2.5 flex h-3 overflow-hidden rounded-full bg-slate-200">
+              <div className="mt-2.5 flex h-3 overflow-hidden rounded-full bg-slate-200" role="img" aria-label={`Verdict split: ${fw.verdict.Supported} supported, ${fw.verdict.Undecided} undecided, ${fw.verdict.Questioned} questioned`}>
                 <div style={{ width: `${((fw.verdict.Supported ?? 0) / fw.n) * 100}%` }} className="bg-emerald-600" title="Supported" />
                 <div style={{ width: `${((fw.verdict.Undecided ?? 0) / fw.n) * 100}%` }} className="bg-amber-500" title="Undecided" />
                 <div style={{ width: `${((fw.verdict.Questioned ?? 0) / fw.n) * 100}%` }} className="bg-rose-600" title="Questioned" />
@@ -100,22 +112,34 @@ export function Overview({ go }: { go: (tab: string, focusStudy?: StudyId) => vo
         </div>
       </section>
 
+      <Glossary />
+
       {/* Visual Study Cards */}
       <section>
         <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="font-serif text-2xl font-semibold text-river-900">Three Freshwater Studies</h2>
-          <span className="font-mono text-xs text-slate-500">Click any badge to trace verbatim text</span>
+          <span className="font-mono text-xs text-slate-600">Click any badge to trace verbatim text</span>
         </div>
 
         <div className="grid gap-5 md:grid-cols-3">
           {studies.map((s) => (
-            <Card key={s.id} className="group flex flex-col overflow-hidden transition hover:-translate-y-0.5 hover:border-river-200 hover:shadow-md">
+            <Card
+              key={s.id}
+              className="group flex flex-col overflow-hidden transition hover:-translate-y-0.5 hover:border-river-200 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+            >
               <div className="relative aspect-[16/9] overflow-hidden bg-river-50">
-                <img
-                  src={STUDY_IMAGE[s.id]}
-                  alt={`${s.shortName} freshwater study system illustration`}
-                  className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
-                />
+                <picture className="block h-full w-full">
+                  <source srcSet={studyImagesWebp[s.id]} type="image/webp" />
+                  <img
+                    src={studyImages[s.id]}
+                    alt={`${s.shortName} freshwater study system illustration`}
+                    width={1200}
+                    height={675}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                  />
+                </picture>
                 <div className="absolute right-3 top-3">
                   <VerdictPill verdict={s.verdict} />
                 </div>
@@ -138,7 +162,7 @@ export function Overview({ go }: { go: (tab: string, focusStudy?: StudyId) => vo
                     onClick={() => go('evidence', s.id)}
                     className="inline-flex shrink-0 items-center gap-1 rounded-md bg-river-50 px-2.5 py-1 text-xs font-semibold text-river-700 transition hover:bg-river-100 cursor-pointer"
                   >
-                    <BarChart3 className="h-3.5 w-3.5" /> Charts
+                    <BarChart3 className="h-3.5 w-3.5" aria-hidden /> Charts
                   </button>
                 </div>
               </div>
