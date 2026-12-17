@@ -2,7 +2,7 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: [main, fix/code-data-ui-ux-review]
   workflow_dispatch:
 
 permissions:
